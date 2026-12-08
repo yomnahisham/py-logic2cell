@@ -7,12 +7,18 @@ Run after src.cell.deliver. Three checks, each against the request's truth table
   liberty   the function attribute of cell.lib, evaluated for every input combination;
   round     the round trip of 3.3: cell.lib's cell group appended inside hd_reduced.lib, a one-cell design
             (assign Y = expression) mapped with scripts A and B of given/scripts/map.sh, and ABC's cec
-            between the design and each mapped netlist ("free"). ABC uses our cell there only when it is the
-            cheapest cover, so the same design is also mapped onto our cell with only HD's inv_1, buf_1 and nand2_1
-            beside it ("forced"). It passes when both free maps are equivalent and at least one map, free
-            or forced, is our cell alone (one instance, nothing else) and equivalent: a cell whose Liberty
-            function is not the request's can be used, with inverters around it, but never alone.
-            chosen_freely says whether ABC picked our cell with the whole reduced library to choose from.
+            between the design and each mapped netlist ("free"). It passes, as the handout asks, when both
+            free maps are equivalent and at least one script uses our cell.
+  forced    not the handout's round trip, and reported apart from it. ABC uses our cell in the free maps
+            only when it is the cheapest cover, so the same design is also mapped onto our cell with only
+            HD's inv_1, buf_1 and nand2_1 beside it. forced_pass says our cell alone (one instance, nothing
+            else) is then an equivalent netlist: the Liberty entry maps and its function is the request's.
+            It says nothing about whether the cell is worth having.
+
+round_trip.result is "pass" (used from the full reduced library), "forced only" (maps, but ABC covers the
+function more cheaply with HD's own cells, which instead_of names) or "fail".
+
+    python -m src.cell.model_check --summary          -> results/round_trip.csv, from every model_check.json
 """
 
 from __future__ import annotations
@@ -99,10 +105,48 @@ def round_trip(lib: str, request, work: Path) -> dict:
             r = check(str(design.relative_to(ROOT)), "one_cell", str(path.relative_to(ROOT)), script,
                       work / f"map_{mode}_{script}")
             out[f"{mode}_{script}"] = dict(equivalent=r["equivalent"], our_cell_instances=r["new_cell_instances"],
-                                           cells=r["cells"], area_um2=r["area_um2"])
-    used = [k for k, v in out.items() if v["our_cell_instances"] == v["cells"] == 1 and v["equivalent"]]
-    out["chosen_freely"] = any(out[f"free_{s}"]["our_cell_instances"] for s in "AB")
-    out["pass"] = all(out[f"free_{s}"]["equivalent"] for s in "AB") and bool(used)
+                                           cells=r["cells"], area_um2=r["area_um2"],
+                                           cells_used=cells_used((work / f"map_{mode}_{script}.log").read_text()))
+    return verdict(out, float(re.search(r"area\s*:\s*([\d.]+)", cell_group(lib, request.name))[1]))
+
+
+def cells_used(stat_log: str) -> dict[str, int]:
+    """{cell: instances} from a `stat -liberty` log."""
+    return {name: int(count) for name, count in re.findall(r"^\s+(\S+__\S+)\s+(\d+)\s*$", stat_log, re.M)}
+
+
+def verdict(out: dict, our_area: float) -> dict:
+    """Add the round-trip result to the four mapping results (free and forced, scripts A and B)."""
+    free = [out[f"free_{s}"] for s in "AB"]
+    equivalent = all(m["equivalent"] for m in free)
+    out["chosen_freely"] = any(m["our_cell_instances"] for m in free)
+    out["pass"] = equivalent and out["chosen_freely"]
+    out["forced_pass"] = equivalent and any(
+        m["our_cell_instances"] == m["cells"] == 1 and m["equivalent"] for m in (out["forced_A"], out["forced_B"]))
+    out["result"] = "pass" if out["pass"] else "forced only" if out["forced_pass"] else "fail"
+    out["our_area_um2"] = our_area
+    if not out["chosen_freely"]:
+        best = min(free, key=lambda m: (m["area_um2"], m["cells"]))
+        out["instead_of"] = dict(cells=best["cells_used"], area_um2=best["area_um2"])
+    return out
+
+
+def summary() -> Path:
+    """results/round_trip.csv: one row per delivered cell, from cells/*/model_check.json."""
+    rows = []
+    for path in sorted((ROOT / "cells").glob("*/model_check.json")):
+        r = json.loads(path.read_text())
+        rt = r["round_trip"]
+        instead = rt.get("instead_of")
+        rows.append([r["cell"], r["model"], rt["result"],
+                     *("yes" if rt[f"free_{s}"]["our_cell_instances"] else "no" for s in "AB"),
+                     "pass" if all(rt[f"free_{s}"]["equivalent"] for s in "AB") else "FAIL",
+                     "pass" if rt["forced_pass"] else "fail", rt["our_area_um2"],
+                     " + ".join(f"{n} {c.removeprefix(PREFIX)}" for c, n in sorted(instead["cells"].items())) if instead else "",
+                     instead["area_um2"] if instead else ""])
+    out = ROOT / "results/round_trip.csv"
+    lines = ["cell,model,round_trip,used_by_script_A,used_by_script_B,cec_free,forced,our_area_um2,abc_uses_instead,instead_area_um2"]
+    out.write_text("\n".join(lines + [",".join(str(v) for v in row) for row in rows]) + "\n")
     return out
 
 
@@ -130,7 +174,9 @@ def record(request_path: Path) -> dict:
     folder = ROOT / "cells" / r["cell"]
     (folder / "model_check.json").write_text(json.dumps(r, indent=2) + "\n")
     response = json.loads((folder / "response.json").read_text())
-    response["checks"].update(model=r["model"], round_trip="pass" if r["round_trip"]["pass"] else "fail")
+    # round_trip is the handout's: used from the full reduced library. round_trip_forced is reported beside it.
+    response["checks"].update(model=r["model"], round_trip="pass" if r["round_trip"]["pass"] else "fail",
+                              round_trip_forced="pass" if r["round_trip"]["forced_pass"] else "fail")
     response["files"]["model_check"] = f"cells/{r['cell']}/model_check.json"
     (folder / "response.json").write_text(json.dumps(response, indent=2) + "\n")
     return r
@@ -138,13 +184,21 @@ def record(request_path: Path) -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("request", type=Path)
-    r = record(ap.parse_args().request.resolve())
+    ap.add_argument("request", type=Path, nargs="?")
+    ap.add_argument("--summary", action="store_true", help="write results/round_trip.csv from every model_check.json")
+    args = ap.parse_args()
+    if args.summary:
+        print(summary())
+        raise SystemExit(0)
+    r = record(args.request.resolve())
     rt = r["round_trip"]
     print(f"{r['cell']}: request {r['truth_table']}, cell.v {r['verilog']['table']}, cell.lib {r['liberty']['table']}: "
           f"model {r['model']}")
     for k in ("free_A", "free_B", "forced_A", "forced_B"):
         print(f"  {k}: cec {'equivalent' if rt[k]['equivalent'] else 'NOT equivalent'}, "
               f"{rt[k]['our_cell_instances']} of our cell, {rt[k]['cells']} cells, {rt[k]['area_um2']} um2")
-    print(f"  round trip: {'pass' if rt['pass'] else 'fail'}, chosen freely by ABC: {'yes' if rt['chosen_freely'] else 'no'}")
-    raise SystemExit(0 if r["model"] == "pass" and rt["pass"] else 1)
+    print(f"  round trip: {rt['result']}" + (
+        f" (ABC covers it with {rt['instead_of']['cells']} in {rt['instead_of']['area_um2']} um2; ours is {rt['our_area_um2']} um2)"
+        if "instead_of" in rt else ""))
+    # the exit status says the cell's models are usable (as before); whether ABC prefers the cell is in the result
+    raise SystemExit(0 if r["model"] == "pass" and (rt["pass"] or rt["forced_pass"]) else 1)

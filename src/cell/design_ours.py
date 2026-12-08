@@ -75,7 +75,7 @@ if __name__ == "__main__":
     counts = used(mix_net)
     total = hd["cells"]
     lines = [f"SPM mapped onto HD plus our generated cells (section 4 step 9): {version}; OpenSTA in {STA_IMAGE}",
-             f"settings from {sys.argv[1]}: ABC -D {settings['period_ps']} ps (also the clock period), driving cell "
+             f"settings from Tutorial 4's files: ABC -D {settings['period_ps']} ps (also the clock period), driving cell "
              f"{settings['driving_cell']}, output load {settings['load_ff']} fF",
              f"library {lib.relative_to(ROOT)}: {LIBERTY_TT.name} plus {len(ours)} cells from cells/*/cell.lib, "
              f"ngspice sha256 {sha}", ""]

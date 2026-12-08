@@ -1,0 +1,9 @@
+{
+  "request_id": "ANY-and4_1",
+  "name": "dd2_gc1__and4_1",
+  "inputs": ["A", "B", "C", "D"],
+  "output": "Y",
+  "expression": "A & B & C & D",
+  "truth_table": "0x8000",
+  "sizing": "hd"
+}

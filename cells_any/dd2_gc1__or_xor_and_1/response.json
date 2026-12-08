@@ -1,0 +1,7 @@
+{
+  "request_id": "ANY-or_xor_and_1",
+  "status": "fail",
+  "reason": "a network of 5 stages, and none of the 400 orders tried can be drawn in one row: A | A A_b B_b B | B Y_b | s6666 C D: cannot route s6666 between the rows on li; B | B B_b A_b A | A Y_b | s6666 C D: cannot route s6666 between the rows on li",
+  "cell": "dd2_gc1__or_xor_and_1",
+  "tool_version": "git:0694ca8-dirty"
+}

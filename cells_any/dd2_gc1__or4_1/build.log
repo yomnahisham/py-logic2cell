@@ -1,0 +1,649 @@
+build or4_1.json, style handout, git:0694ca8-dirty, 2026-12-08 15:14 UTC
+
+== 1. request
+name dd2_gc1__or4_1, id ANY-or4_1, inputs A, B, C, D, output Y, truth table 0xfffe, sizing hd
+
+== 2. network
+split into stages (12 series orders)
+variant 0: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate B: s0003 - p1
+    pMOS gate C: p1 - p2
+    pMOS gate D: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate A_b: Y - n1
+    nMOS gate s0003: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 1: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate B: s0003 - p1
+    pMOS gate C: p1 - p2
+    pMOS gate D: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate s0003: Y - n1
+    nMOS gate A_b: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 2: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate B: s0003 - p1
+    pMOS gate D: p1 - p2
+    pMOS gate C: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate A_b: Y - n1
+    nMOS gate s0003: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 3: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate B: s0003 - p1
+    pMOS gate D: p1 - p2
+    pMOS gate C: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate s0003: Y - n1
+    nMOS gate A_b: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 4: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate C: s0003 - p1
+    pMOS gate B: p1 - p2
+    pMOS gate D: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate A_b: Y - n1
+    nMOS gate s0003: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 5: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate C: s0003 - p1
+    pMOS gate B: p1 - p2
+    pMOS gate D: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate s0003: Y - n1
+    nMOS gate A_b: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 6: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate C: s0003 - p1
+    pMOS gate D: p1 - p2
+    pMOS gate B: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate A_b: Y - n1
+    nMOS gate s0003: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 7: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate C: s0003 - p1
+    pMOS gate D: p1 - p2
+    pMOS gate B: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate s0003: Y - n1
+    nMOS gate A_b: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 8: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate D: s0003 - p1
+    pMOS gate B: p1 - p2
+    pMOS gate C: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate A_b: Y - n1
+    nMOS gate s0003: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 9: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate D: s0003 - p1
+    pMOS gate B: p1 - p2
+    pMOS gate C: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate s0003: Y - n1
+    nMOS gate A_b: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 10: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate D: s0003 - p1
+    pMOS gate C: p1 - p2
+    pMOS gate B: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate A_b: Y - n1
+    nMOS gate s0003: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+variant 11: s0003 = f(B, C, D), 6 fets | A_b = f(A), 2 fets | Y = f(A_b, s0003), 4 fets
+    nMOS gate B: s0003 - VGND
+    nMOS gate C: s0003 - VGND
+    nMOS gate D: s0003 - VGND
+    pMOS gate D: s0003 - p1
+    pMOS gate C: p1 - p2
+    pMOS gate B: p2 - VPWR
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate s0003: Y - n1
+    nMOS gate A_b: n1 - VGND
+    pMOS gate A_b: Y - VPWR
+    pMOS gate s0003: Y - VPWR
+
+== 3. switch-level check
+variant 0: every input combination gives the truth table
+variant 1: every input combination gives the truth table
+variant 2: every input combination gives the truth table
+variant 3: every input combination gives the truth table
+variant 4: every input combination gives the truth table
+variant 5: every input combination gives the truth table
+variant 6: every input combination gives the truth table
+variant 7: every input combination gives the truth table
+variant 8: every input combination gives the truth table
+variant 9: every input combination gives the truth table
+variant 10: every input combination gives the truth table
+variant 11: every input combination gives the truth table
+widths: NMOS 0.65 um, PMOS 1.0 um
+
+== 4. Euler orders and placement (first 40 per variant, fewest contacts first)
+480 orders over all variants: the 420 with the narrowest bound are tried, the other 60 (at least 3.68 um) are not
+variant 0 gates A s0003 A_b | D C B | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 0 gates A s0003 A_b | D C B | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 0 gates A | A_b s0003 D C B | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 0 gates A | A_b s0003 D C B | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 0 gates B C D | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 0 gates B C D s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 0 gates B C D s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 0 gates B C D | A_b s0003 A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 0 gates A D C B | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 0 gates A D C B | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 0 gates A D C B | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 0 gates A D C B | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 0 gates A s0003 A_b | B C D | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 0 gates A s0003 A_b | B C D | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 0 gates A | B C D s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 0 gates A | A_b s0003 D C B | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 0 gates A | B C D s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 0 gates A | B C D s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 0 gates D C B | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 0 gates D C B | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 0 gates A | A_b s0003 D C B | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 0 gates A | B C D s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 0 gates s0003 A_b | A D C B | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 3.68 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 0 gates s0003 A_b | B C D A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 0 gates s0003 A_b | A D C B | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 23 in all
+variant 0 gates s0003 A_b | B C D A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 0 gates B C D | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 0 gates A_b s0003 D C B | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 0 gates A_b s0003 D C B | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 0 gates A_b s0003 D C B | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 0 gates A_b s0003 D C B | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 0 gates A_b s0003 A | D C B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 0 gates A_b s0003 A | B C D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 0 gates A_b s0003 A | D C B | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 0 gates A_b s0003 A | B C D | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 0 gates A_b s0003 | A D C B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 0 gates A_b s0003 | B C D A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 0 gates A_b s0003 | A D C B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 0 gates A_b s0003 | B C D A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 0 gates D C B | A s0003 A_b | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates A A_b s0003 | D C B | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 1 gates A A_b s0003 | D C B | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 1 gates A | s0003 A_b D C B | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 1 gates A | s0003 A_b D C B | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 1 gates B C D | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 1 gates B C D A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 1 gates B C D A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 1 gates B C D | s0003 A_b A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 1 gates A D C B | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 1 gates A D C B | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 1 gates A D C B | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 1 gates A D C B | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates A A_b s0003 | B C D | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates A A_b s0003 | B C D | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates A | B C D A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 1 gates A | s0003 A_b D C B | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 1 gates A | B C D A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 1 gates A | B C D A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 1 gates D C B | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates D C B | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates A | s0003 A_b D C B | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 1 gates A | B C D A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 1 gates A_b s0003 | A D C B | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 1 gates A_b s0003 | B C D A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 1 gates A_b s0003 | A D C B | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates A_b s0003 | B C D A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates B C D | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 1 gates s0003 A_b D C B | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 1 gates s0003 A_b D C B | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 1 gates s0003 A_b D C B | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 1 gates s0003 A_b D C B | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 1 gates s0003 A_b A | D C B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 1 gates s0003 A_b A | B C D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates s0003 A_b A | D C B | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 1 gates s0003 A_b A | B C D | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 1 gates s0003 A_b | A D C B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 1 gates s0003 A_b | B C D A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 1 gates s0003 A_b | A D C B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 1 gates s0003 A_b | B C D A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 1 gates D C B | A A_b s0003 | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates A s0003 A_b | C D B | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 2 gates A s0003 A_b | C D B | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 2 gates A | A_b s0003 C D B | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 2 gates A | A_b s0003 C D B | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 2 gates B D C | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 2 gates B D C s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 2 gates B D C s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 2 gates B D C | A_b s0003 A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 2 gates A C D B | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 2 gates A C D B | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 2 gates A C D B | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 2 gates A C D B | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates A s0003 A_b | B D C | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates A s0003 A_b | B D C | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates A | B D C s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 2 gates A | A_b s0003 C D B | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 2 gates A | B D C s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 2 gates A | B D C s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 2 gates C D B | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates C D B | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates A | A_b s0003 C D B | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 2 gates A | B D C s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 2 gates s0003 A_b | A C D B | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 3.68 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 2 gates s0003 A_b | B D C A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 2 gates s0003 A_b | A C D B | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 23 in all
+variant 2 gates s0003 A_b | B D C A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates B D C | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 2 gates A_b s0003 C D B | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 2 gates A_b s0003 C D B | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 2 gates A_b s0003 C D B | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 2 gates A_b s0003 C D B | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 2 gates A_b s0003 A | C D B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 2 gates A_b s0003 A | B D C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates A_b s0003 A | C D B | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 2 gates A_b s0003 A | B D C | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 2 gates A_b s0003 | A C D B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 2 gates A_b s0003 | B D C A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 2 gates A_b s0003 | A C D B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 2 gates A_b s0003 | B D C A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 2 gates C D B | A s0003 A_b | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates A A_b s0003 | C D B | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 3 gates A A_b s0003 | C D B | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 3 gates A | s0003 A_b C D B | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 3 gates A | s0003 A_b C D B | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 3 gates B D C | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 3 gates B D C A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 3 gates B D C A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 3 gates B D C | s0003 A_b A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 3 gates A C D B | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 3 gates A C D B | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 3 gates A C D B | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 3 gates A C D B | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates A A_b s0003 | B D C | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates A A_b s0003 | B D C | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates A | B D C A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 3 gates A | s0003 A_b C D B | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 3 gates A | B D C A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 3 gates A | B D C A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 3 gates C D B | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates C D B | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates A | s0003 A_b C D B | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 3 gates A | B D C A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 3 gates A_b s0003 | A C D B | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 3 gates A_b s0003 | B D C A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 3 gates A_b s0003 | A C D B | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates A_b s0003 | B D C A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates B D C | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 3 gates s0003 A_b C D B | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 3 gates s0003 A_b C D B | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 3 gates s0003 A_b C D B | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 3 gates s0003 A_b C D B | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 3 gates s0003 A_b A | C D B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 3 gates s0003 A_b A | B D C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates s0003 A_b A | C D B | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 3 gates s0003 A_b A | B D C | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 3 gates s0003 A_b | A C D B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 3 gates s0003 A_b | B D C A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 3 gates s0003 A_b | A C D B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 3 gates s0003 A_b | B D C A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 3 gates C D B | A A_b s0003 | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates A s0003 A_b | D B C | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 4 gates A s0003 A_b | D B C | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 4 gates A | A_b s0003 D B C | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 4 gates A | A_b s0003 D B C | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 4 gates C B D | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 4 gates C B D s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 4 gates C B D s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 4 gates C B D | A_b s0003 A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 4 gates A D B C | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 4 gates A D B C | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 4 gates A D B C | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 4 gates A D B C | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates A s0003 A_b | C B D | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates A s0003 A_b | C B D | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates A | C B D s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 4 gates A | A_b s0003 D B C | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 4 gates A | C B D s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 4 gates A | C B D s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 4 gates D B C | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates D B C | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates A | A_b s0003 D B C | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 4 gates A | C B D s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 4 gates s0003 A_b | A D B C | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 3.68 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 4 gates s0003 A_b | C B D A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 4 gates s0003 A_b | A D B C | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 23 in all
+variant 4 gates s0003 A_b | C B D A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates C B D | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 4 gates A_b s0003 D B C | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 4 gates A_b s0003 D B C | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 4 gates A_b s0003 D B C | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 4 gates A_b s0003 D B C | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 4 gates A_b s0003 A | D B C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 4 gates A_b s0003 A | C B D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates A_b s0003 A | D B C | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 4 gates A_b s0003 A | C B D | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 4 gates A_b s0003 | A D B C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 4 gates A_b s0003 | C B D A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 4 gates A_b s0003 | A D B C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 4 gates A_b s0003 | C B D A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 4 gates D B C | A s0003 A_b | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates A A_b s0003 | D B C | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 5 gates A A_b s0003 | D B C | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 5 gates A | s0003 A_b D B C | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 5 gates A | s0003 A_b D B C | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 5 gates C B D | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 5 gates C B D A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 5 gates C B D A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 5 gates C B D | s0003 A_b A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 5 gates A D B C | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 5 gates A D B C | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 5 gates A D B C | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 5 gates A D B C | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates A A_b s0003 | C B D | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates A A_b s0003 | C B D | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates A | C B D A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 5 gates A | s0003 A_b D B C | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 5 gates A | C B D A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 5 gates A | C B D A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 5 gates D B C | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates D B C | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates A | s0003 A_b D B C | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 5 gates A | C B D A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 5 gates A_b s0003 | A D B C | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 5 gates A_b s0003 | C B D A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 5 gates A_b s0003 | A D B C | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates A_b s0003 | C B D A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates C B D | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 5 gates s0003 A_b D B C | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 5 gates s0003 A_b D B C | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 5 gates s0003 A_b D B C | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 5 gates s0003 A_b D B C | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 5 gates s0003 A_b A | D B C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 5 gates s0003 A_b A | C B D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates s0003 A_b A | D B C | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 5 gates s0003 A_b A | C B D | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 5 gates s0003 A_b | A D B C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 5 gates s0003 A_b | C B D A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 5 gates s0003 A_b | A D B C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 5 gates s0003 A_b | C B D A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 5 gates D B C | A A_b s0003 | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates A s0003 A_b | B D C | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 6 gates A s0003 A_b | B D C | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 6 gates A | A_b s0003 B D C | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 6 gates A | A_b s0003 B D C | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 6 gates C D B | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 6 gates C D B s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 6 gates C D B s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 6 gates C D B | A_b s0003 A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 6 gates A B D C | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 6 gates A B D C | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 6 gates A B D C | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 6 gates A B D C | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates A s0003 A_b | C D B | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates A s0003 A_b | C D B | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates A | C D B s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 6 gates A | A_b s0003 B D C | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 6 gates A | C D B s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 6 gates A | C D B s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 6 gates B D C | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates B D C | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates A | A_b s0003 B D C | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 6 gates A | C D B s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 6 gates s0003 A_b | A B D C | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 3.68 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 6 gates s0003 A_b | C D B A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 6 gates s0003 A_b | A B D C | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 23 in all
+variant 6 gates s0003 A_b | C D B A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates C D B | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 6 gates A_b s0003 B D C | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 6 gates A_b s0003 B D C | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 6 gates A_b s0003 B D C | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 6 gates A_b s0003 B D C | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 6 gates A_b s0003 A | B D C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 6 gates A_b s0003 A | C D B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates A_b s0003 A | B D C | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 6 gates A_b s0003 A | C D B | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 6 gates A_b s0003 | A B D C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 6 gates A_b s0003 | C D B A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 6 gates A_b s0003 | A B D C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 6 gates A_b s0003 | C D B A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 6 gates B D C | A s0003 A_b | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates A A_b s0003 | B D C | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 7 gates A A_b s0003 | B D C | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 7 gates A | s0003 A_b B D C | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 7 gates A | s0003 A_b B D C | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 7 gates C D B | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 7 gates C D B A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 7 gates C D B A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 7 gates C D B | s0003 A_b A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 7 gates A B D C | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 7 gates A B D C | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 7 gates A B D C | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 7 gates A B D C | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates A A_b s0003 | C D B | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates A A_b s0003 | C D B | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates A | C D B A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 7 gates A | s0003 A_b B D C | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 7 gates A | C D B A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 7 gates A | C D B A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 7 gates B D C | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates B D C | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates A | s0003 A_b B D C | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 7 gates A | C D B A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 7 gates A_b s0003 | A B D C | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 7 gates A_b s0003 | C D B A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 7 gates A_b s0003 | A B D C | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates A_b s0003 | C D B A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates C D B | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 7 gates s0003 A_b B D C | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 7 gates s0003 A_b B D C | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 7 gates s0003 A_b B D C | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 7 gates s0003 A_b B D C | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 7 gates s0003 A_b A | B D C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 7 gates s0003 A_b A | C D B | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates s0003 A_b A | B D C | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 7 gates s0003 A_b A | C D B | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 7 gates s0003 A_b | A B D C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 7 gates s0003 A_b | C D B A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 7 gates s0003 A_b | A B D C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 7 gates s0003 A_b | C D B A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 7 gates B D C | A A_b s0003 | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates A s0003 A_b | C B D | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 8 gates A s0003 A_b | C B D | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 8 gates A | A_b s0003 C B D | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 8 gates A | A_b s0003 C B D | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 8 gates D B C | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 8 gates D B C s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 8 gates D B C s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 8 gates D B C | A_b s0003 A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 8 gates A C B D | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 8 gates A C B D | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 8 gates A C B D | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 8 gates A C B D | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates A s0003 A_b | D B C | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates A s0003 A_b | D B C | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates A | D B C s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 8 gates A | A_b s0003 C B D | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 8 gates A | D B C s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 8 gates A | D B C s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 8 gates C B D | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates C B D | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates A | A_b s0003 C B D | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 8 gates A | D B C s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 8 gates s0003 A_b | A C B D | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 3.68 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 8 gates s0003 A_b | D B C A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 8 gates s0003 A_b | A C B D | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 23 in all
+variant 8 gates s0003 A_b | D B C A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates D B C | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 8 gates A_b s0003 C B D | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 8 gates A_b s0003 C B D | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 8 gates A_b s0003 C B D | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 8 gates A_b s0003 C B D | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 8 gates A_b s0003 A | C B D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 8 gates A_b s0003 A | D B C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates A_b s0003 A | C B D | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 8 gates A_b s0003 A | D B C | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 8 gates A_b s0003 | A C B D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 8 gates A_b s0003 | D B C A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 8 gates A_b s0003 | A C B D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 8 gates A_b s0003 | D B C A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 8 gates C B D | A s0003 A_b | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates A A_b s0003 | C B D | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 9 gates A A_b s0003 | C B D | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 9 gates A | s0003 A_b C B D | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 9 gates A | s0003 A_b C B D | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 9 gates D B C | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 9 gates D B C A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 9 gates D B C A_b s0003 | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 9 gates D B C | s0003 A_b A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 9 gates A C B D | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 9 gates A C B D | A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 9 gates A C B D | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 9 gates A C B D | s0003 A_b | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates A A_b s0003 | D B C | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates A A_b s0003 | D B C | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates A | D B C A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 9 gates A | s0003 A_b C B D | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 9 gates A | D B C A_b s0003 | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 9 gates A | D B C A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 9 gates C B D | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates C B D | s0003 A_b A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates A | s0003 A_b C B D | n VGND A_b Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 9 gates A | D B C A_b s0003 | n VGND A_b s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 9 gates A_b s0003 | A C B D | n VGND n1 Y A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 9 gates A_b s0003 | D B C A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 9 gates A_b s0003 | A C B D | n VGND n1 Y A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates A_b s0003 | D B C A | n VGND n1 Y s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates D B C | A A_b s0003 | n VGND s0003 VGND s0003 A_b VGND n1 Y | p s0003 p1 p2 VPWR A_b VPWR Y VPWR: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 9 gates s0003 A_b C B D | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 9 gates s0003 A_b C B D | A | n Y n1 VGND s0003 VGND s0003 A_b VGND | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 9 gates s0003 A_b C B D | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 A_b VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 9 gates s0003 A_b C B D | A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR p2 p1 s0003 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 26 in all
+variant 9 gates s0003 A_b A | C B D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 9 gates s0003 A_b A | D B C | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates s0003 A_b A | C B D | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 25 in all
+variant 9 gates s0003 A_b A | D B C | n Y n1 VGND A_b s0003 VGND s0003 VGND | p VPWR Y VPWR A_b s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 9 gates s0003 A_b | A C B D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p VPWR Y VPWR A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 26 in all
+variant 9 gates s0003 A_b | D B C A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p VPWR Y VPWR s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 9 gates s0003 A_b | A C B D | n Y n1 VGND A_b VGND s0003 VGND s0003 | p Y VPWR Y A_b VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 24 in all
+variant 9 gates s0003 A_b | D B C A | n Y n1 VGND s0003 VGND s0003 VGND A_b | p Y VPWR Y s0003 p1 p2 VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 9 gates C B D | A A_b s0003 | n s0003 VGND s0003 VGND A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 10 gates A s0003 A_b | B C D | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 10 gates A s0003 A_b | B C D | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR VPWR p2 p1 s0003: 4.14 um, met1 inside, 10 contacts on the output stage, 22 in all
+variant 10 gates A | A_b s0003 B C D | n A_b VGND Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 10 gates A | A_b s0003 B C D | n VGND A_b Y n1 VGND s0003 VGND s0003 | p A_b VPWR VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 9 contacts on the output stage, 22 in all
+variant 10 gates D C B | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 10 gates D C B s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y A_b VGND | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 10 gates D C B s0003 A_b | A | n s0003 VGND s0003 VGND n1 Y VGND A_b | p s0003 p1 p2 VPWR Y VPWR VPWR A_b: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 10 gates D C B | A_b s0003 A | n s0003 VGND s0003 VGND Y n1 VGND A_b | p s0003 p1 p2 VPWR VPWR Y VPWR A_b: 4.14 um, met1 inside, 8 contacts on the output stage, 23 in all
+variant 10 gates A B C D | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 12 contacts on the output stage, 25 in all
+variant 10 gates A B C D | s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR p2 p1 s0003 Y VPWR Y: 4.14 um, met1 inside, 11 contacts on the output stage, 23 in all
+variant 10 gates A B C D | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 VPWR Y VPWR: 4.14 um, met1 inside, 13 contacts on the output stage, 26 in all
+variant 10 gates A B C D | A_b s0003 | n A_b VGND s0003 VGND s0003 Y n1 VGND | p A_b VPWR p2 p1 s0003 Y VPWR Y: cannot draw: gave up after 2040 tries, none drawn
+variant 10 gates A s0003 A_b | D C B | n A_b VGND n1 Y VGND s0003 VGND s0003 | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 10 gates A s0003 A_b | D C B | n A_b VGND n1 Y s0003 VGND s0003 VGND | p A_b VPWR Y VPWR s0003 p1 p2 VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 10 gates A | D C B s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 10 gates A | A_b s0003 B C D | n A_b VGND Y n1 VGND s0003 VGND s0003 | p VPWR A_b VPWR Y VPWR p2 p1 s0003: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 10 gates A | D C B s0003 A_b | n A_b VGND s0003 VGND s0003 VGND n1 Y | p VPWR A_b s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 22 in all
+variant 10 gates A | D C B s0003 A_b | n VGND A_b s0003 VGND s0003 VGND n1 Y | p A_b VPWR s0003 p1 p2 VPWR Y VPWR: 4.14 um, met1 inside, 11 contacts on the output stage, 24 in all
+variant 10 gates B C D | A s0003 A_b | n VGND s0003 VGND s0003 A_b VGND n1 Y | p VPWR p2 p1 s0003 A_b VPWR Y VPWR: cannot draw: gave up after 2040 tries, none drawn
+variant 10 gates B C D | A_b s0003 A | n VGND s0003 VGND s0003 Y n1 VGND A_b | p VPWR p2 p1 s0003 VPWR Y VPWR A_b: cannot draw: gave up after 2040 tries, none drawn
+every order needs met1: the 5 narrowest again, up to 60 more widenings each, for li alone
+
+== 5. chosen layout
+variant 0, gates s0003 A_b | A D C B: li only beats met1, then the narrowest, then the most contacts on the output stage, then the most contacts, the first found on a tie
+width 3.68 um (8 sites), diffusion 0.14 .. 3.49
+gates   s0003@0.475  A_b@0.895  |@1.365  A@1.835  D@2.255  C@2.675  B@3.155
+nMOS columns:
+    VGND@0.265 narrow contacts y=[0.66]
+    n1@0.685 no contact
+    Y@1.105 wide contacts y=[0.4]
+    A_b@1.625 wide contacts y=[0.4, 0.74]
+    VGND@2.045 narrow contacts y=[0.4, 0.74]
+    s0003@2.465 narrow contacts y=[0.66]
+    VGND@2.915 wide contacts y=[0.4]
+    s0003@3.365 narrow contacts y=[0.66]
+    lane A_b x 1.28 .. 1.71, inner edge, y 0.655 .. 0.825
+    lane s0003 x 2.3 .. 3.53, inner edge, y 0.655 .. 0.825
+    column 2 notched under the lane of A_b: x 1.11 .. 1.88, li kept below y 0.485
+pMOS columns:
+    VPWR@0.265 narrow contacts y=[1.66, 2.0, 2.34]
+    Y@0.685 wide contacts y=[1.66, 2.0, 2.34]
+    VPWR@1.105 narrow contacts y=[2.0, 2.34]
+    A_b@1.625 wide contacts y=[1.66, 2.0, 2.34]
+    VPWR@2.045 narrow contacts y=[1.66, 2.0, 2.34]
+    p2@2.465 no contact
+    p1@2.915 no contact
+    s0003@3.365 wide contacts y=[1.66, 2.0, 2.34]
+    lane A_b x 1.28 .. 1.79, inner edge, y 1.495 .. 1.665
+poly contact s0003@0.345 for gates 0..0, narrow pad
+poly contact A_b@1.025 for gates 1..1, narrow pad
+poly contact A@1.705 for gates 3..3, narrow pad
+poly contact D@2.255 for gates 4..4, wide pad
+poly contact C@2.735 for gates 5..5, narrow pad
+poly contact B@3.435 for gates 6..6, narrow pad
+crossing A_b at x 1.365
+crossing Y at x 0.685
+crossing s0003 at x 3.095
+met1 bridge s0003: mcons at [0.345, 3.095], track 0
+
+== 6. checks
+DRC (Magic, in a row with tap cells): 0 errors
+LVS (Netgen): match; RC-LVS: match
+abutment: pass, 0 errors
+layer check: pass
+simulation (ngspice): pass
+
+== 7. response
+pass, 8 sites, 10.0096 um2

@@ -108,6 +108,28 @@ def test_broken_rc_lvs_missing_resistor(nand2):
     assert not verify.lvs(broken, "t_rc_rc", "t_rc", "t_rc.spice", "t_rc")
 
 
+def test_broken_lvs_two_inputs_exchanged():
+    """Same devices, same connections between them, but A1 and B1 attached to each other's transistors:
+    Y = !((B1 & A2) | A1) is not the cell. Netgen calls the circuits a match; the pin table does not."""
+    folder = generate("t_pins", ("A1", "A2", "B1"), "!((A1 & A2) | B1)")
+    assert verify.verify(folder, "t_pins")["lvs"] == "match"
+    good = (folder / "t_pins.spice").read_text()
+    swap = lambda line: re.sub(r"\b(A1|B1)\b", lambda m: "B1" if m[1] == "A1" else "A1", line)
+    wrong = "\n".join(l if l.lower().startswith(".subckt") else swap(l) for l in good.splitlines()) + "\n"
+    assert wrong != good
+    (folder / "t_pins_swapped.spice").write_text(wrong)
+    assert not verify.lvs(folder, "t_pins_lvs", "t_pins", "t_pins_swapped.spice", "t_pins")
+    assert "**Mismatch**" in (folder / "t_pins_lvs_vs_t_pins_swapped.log").read_text()
+
+
+def test_lvs_verdict_reads_the_pin_table():
+    match = "Cell pin lists are equivalent.\nCircuits match uniquely.\n"
+    assert verify.lvs_verdict("A |A\nB |B\n" + match)
+    assert not verify.lvs_verdict("B1 |A1 **Mismatch**\nA1 |B1 **Mismatch**\n" + match)
+    assert not verify.lvs_verdict("Circuits match uniquely.\nThe top level cell failed pin matching.\n")
+    assert not verify.lvs_verdict("Circuits match uniquely.\n")            # no statement about the pins at all
+
+
 def test_broken_layer_check_no_hvtp():
     folder = generate("t_hvtp", ("A",), "!A")
     edit_gds(folder / "t_hvtp.gds", (78, 44), keep=(0, 2.6, 1.38, 2.72))
