@@ -66,13 +66,23 @@ def power_table(kind: str, index_1: list[float], index_2: list[float], values: l
 
 # Power tables are written wherever the characterizer measured power: a cell with none would read as drawing
 # no power at all. They are less exact than the timing: against the shipped HD Liberty the internal energy has a
-# median error of 0.79% on inv_1 and 15-19% on the multi-input reference cells, and leakage is 2-4x low
-# (results/power_validation.txt); POWER_NOTE says so in every library that carries them.
+# median error of 0.79% on inv_1 and 15-19% on the multi-input reference cells. Leakage is 2-4x low where it was
+# measured with the tt models of the timing runs, and 2.27% off (median) with the transistors' typical-leakage
+# models, which characterize.leakage uses now and names in the run's "leakage_models"
+# (results/power_validation.txt). power_note() says which holds, in every library that carries power.
 WRITE_POWER = True
 POWER_NOTE = ("/* Power (leakage_power, internal_power) from src/cell/characterize.py; against the shipped HD "
               "Liberty its internal energy is 0.79% off on inv_1 and 15-19% (median) on multi-input cells, and "
               "its leakage 2-4x low: see results/power_validation.txt. Timing is validated to 3.40% "
               "(results/char_validation.txt). */\n")
+POWER_NOTE_LEAK = POWER_NOTE.replace("its leakage 2-4x low", "its leakage, measured with the transistors' tt_leak "
+                                     "models, 2.27% off (median)")
+
+
+def power_note(runs: list[dict]) -> str:
+    """The note for a library made from these runs: the leakage's accuracy depends on the models it was measured
+    with. A run that does not name them was measured with the tt models."""
+    return POWER_NOTE_LEAK if runs and all(r.get("leakage_models") == "tt_leak" for r in runs) else POWER_NOTE
 
 
 def cell_group(timing: dict, area: float, function: str, footprint: str | None = None,
@@ -157,7 +167,7 @@ def library(name: str, runs: list[dict], cells: list[str]) -> str:
     head = header()
     first = head.index("{") + 1
     head = f'library ("{name}") {{' + head[first:]
-    note = POWER_NOTE if any("internal_power" in c or "leakage_power" in c for c in cells) else ""
+    note = power_note(runs) if any("internal_power" in c or "leakage_power" in c for c in cells) else ""
     return stamp(one_build(runs)) + note + head + templates(head, runs) + "".join(cells) + "}\n"
 
 

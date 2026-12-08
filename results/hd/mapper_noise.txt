@@ -1,0 +1,44 @@
+Mapped area of the required designs when only the order of the cell groups in the Liberty file changes: 10 orders (order 0 is the file as it is), scripts A and B of Table 1 (src/hd/noise.py)
+
+run to run, the same file mapped twice: identical in 12 of 12 mappings
+
+reduced library, area in um2 over the orders:
+  design     script    smallest     largest    spread  spread %
+  cpu8       A        4185.2640   4225.3024   40.0384     0.96%
+  cpu8       B        4359.1808   4359.1808    0.0000     0.00%
+  dsp8       A        5876.8864   6037.0400  160.1536     2.73%
+  dsp8       B        6214.7104   6214.7104    0.0000     0.00%
+  arlet6502  A        9527.8880   9701.8048  173.9168     1.83%
+  arlet6502  B        9995.8368   9995.8368    0.0000     0.00%
+  uart_apb   A       12755.9840  13012.4800  256.4960     2.01%
+  uart_apb   B       13180.1408  13180.1408    0.0000     0.00%
+  risc8      A       27578.9504  28263.3568  684.4064     2.48%
+  risc8      B       27511.3856  27511.3856    0.0000     0.00%
+  fir10      A       25564.5184  27692.8096 2128.2912     8.33%
+  fir10      B       29055.3664  29055.3664    0.0000     0.00%
+  designs whose area depends on the order: script A 6 of 6, script B 0 of 6
+
+total over the designs, the smaller of A and B for each (Table 5's metric), over the orders:
+  reduced  85559.5584 to 87836.7424 um2, median 86202.0496, spread 2277.1840 um2 (2.66%)
+  real     85306.8160 to 87278.7072 um2, median 85948.6816, spread 1971.8912 um2 (2.31%)
+
+saving of the final set (reduced - real):
+  at the files' own order: 274.0128 um2 (0.32%)
+  over all 100 pairs of orders: -1719.1488 to 2529.9264 um2, median 277.1408 um2 (0.32%); positive in 70 of 100
+  same order in both libraries: -334.0704 to 2353.5072 um2
+  script B alone, which does not depend on the order: 90316.6208 -> 88901.5136 um2, 1415.1072 um2 (1.57%)
+
+the largest total with the final set is not below the smallest total without it: the saving is not larger than the variation from the order
+
+each cell of the final set, added in turn (results/hd/curve_real.csv), against the reduced library's spread of 2277.1840 um2:
+  dd2_gc1__f2b_1          -0.0000 um2  within the spread: flagged
+  dd2_gc1__f0017_1         2.5024 um2  within the spread: flagged
+  dd2_gc1__f17_1           8.7584 um2  within the spread: flagged
+  dd2_gc1__f001f_1       192.6848 um2  within the spread: flagged
+  dd2_gc1__f0eef_1         5.0048 um2  within the spread: flagged
+  dd2_gc1__f07ff_1        65.0624 um2  within the spread: flagged
+
+cells flagged: 6 of 6 (dd2_gc1__f2b_1, dd2_gc1__f0017_1, dd2_gc1__f17_1, dd2_gc1__f001f_1, dd2_gc1__f0eef_1, dd2_gc1__f07ff_1)
+A flagged cell is not shown to be useless: its contribution is smaller than what reordering the library moves the total by, so these runs cannot tell.
+
+run-to-run check: PASS

@@ -1,0 +1,44 @@
+Entries of the timing validation with a relative error above 20% (results/char_validation_entries.csv): 35 of 2744
+near-zero reference: a delay whose HD value is under 5% of the input transition, with a difference under 2% of it
+
+cell     pin table              slew ns     load pF  ours ps   HD ps    error  diff ps diff/slew  near-zero reference
+a21oi_1  B1  cell_fall           1.5000    0.000500     15.6     3.2  +379.0%    +12.3    +0.82%  yes
+nor2_1   B   cell_fall           1.5000    0.000500     20.2     7.6  +166.3%    +12.6    +0.84%  yes
+nand2_1  A   cell_fall           1.5000    0.000500     52.2    33.2   +57.2%    +19.0    +1.27%  yes
+a21oi_1  B1  cell_fall           1.5000    0.001150     36.5    24.2   +50.8%    +12.3    +0.82%  yes
+o21ai_1  A2  cell_fall           1.5000    0.000500     46.8    32.9   +42.3%    +13.9    +0.93%  yes
+nor2_1   B   cell_fall           1.5000    0.001179     42.0    29.8   +41.1%    +12.2    +0.82%  yes
+inv_1    A   cell_fall           1.5000    0.000500     43.0    31.7   +35.3%    +11.2    +0.75%  yes
+nand2_1  B   cell_fall           1.5000    0.000500     69.4    51.6   +34.4%    +17.8    +1.19%  yes
+nand3_1  B   cell_fall           1.5000    0.000500    106.0    80.4   +31.8%    +25.6    +1.71%  no
+nand3_1  A   cell_fall           1.5000    0.000500    105.4    80.5   +30.9%    +24.9    +1.66%  no
+nand2_1  A   cell_fall           1.5000    0.001317     80.4    63.3   +27.0%    +17.1    +1.14%  yes
+nand2_1  B   fall_transition     0.0231    0.000500     18.1    14.4   +25.0%     +3.6   +15.64%  no
+nand2_1  B   fall_transition     0.0100    0.000500     18.0    14.4   +24.9%     +3.6   +35.84%  no
+nand2_1  A   fall_transition     0.0100    0.000500     17.9    14.4   +24.6%     +3.5   +35.42%  no
+nand2_1  A   rise_transition     0.0100    0.000500     22.1    17.8   +24.2%     +4.3   +42.94%  no
+nand2_1  A   rise_transition     0.0231    0.000500     22.1    17.8   +24.1%     +4.3   +18.61%  no
+nand3_1  C   fall_transition     0.0231    0.000500     36.6    29.5   +23.9%     +7.1   +30.64%  no
+nand3_1  B   fall_transition     0.0231    0.000500     36.5    29.5   +23.8%     +7.0   +30.43%  no
+nand3_1  B   fall_transition     0.0100    0.000500     36.5    29.5   +23.7%     +7.0   +70.04%  no
+nand3_1  C   fall_transition     0.0100    0.000500     36.6    29.6   +23.6%     +7.0   +69.89%  no
+nand2_1  A   cell_fall           0.6507    0.000500     68.0    55.1   +23.4%    +12.9    +1.98%  no
+nand3_1  C   fall_transition     0.0531    0.000500     36.9    30.0   +23.0%     +6.9   +13.01%  no
+nand3_1  A   fall_transition     0.0100    0.000500     36.3    29.5   +23.0%     +6.8   +67.78%  no
+nand3_1  A   fall_transition     0.0231    0.000500     36.0    29.3   +23.0%     +6.7   +29.20%  no
+a21oi_1  B1  cell_fall           0.6507    0.000500     48.6    39.6   +22.9%     +9.1    +1.39%  no
+nand3_1  C   cell_fall           1.5000    0.000500    122.3    99.5   +22.9%    +22.8    +1.52%  no
+nand2_1  A   fall_transition     0.0231    0.000500     17.8    14.5   +22.4%     +3.3   +14.15%  no
+o21ai_1  A2  cell_fall           1.5000    0.001166     69.6    57.0   +22.0%    +12.5    +0.84%  yes
+nand3_1  A   rise_transition     0.0231    0.000500     33.0    27.1   +22.0%     +6.0   +25.81%  no
+nand3_1  A   rise_transition     0.0100    0.000500     33.0    27.1   +21.9%     +5.9   +59.34%  no
+nor2_1   B   cell_fall           0.6507    0.000500     49.2    40.4   +21.7%     +8.8    +1.35%  no
+nand3_1  B   cell_fall           1.5000    0.001289    131.6   108.2   +21.7%    +23.5    +1.56%  no
+nand3_1  B   fall_transition     0.0531    0.000500     37.3    30.7   +21.5%     +6.6   +12.44%  no
+nand3_1  A   cell_fall           1.5000    0.001289    131.4   108.2   +21.4%    +23.2    +1.55%  no
+nand2_1  B   cell_fall           1.5000    0.001317     96.2    79.5   +21.0%    +16.7    +1.11%  no
+
+of these, near-zero references: 10; at a load under 1.5 fF (the two smallest of a table): 35 of 35
+absolute difference over all 1372 delay entries: median 5.5 ps, largest 30.1 ps; over all 1372 transition entries: median 5.9 ps, largest 40.4 ps
+
+largest relative error (+379.0% at a21oi_1 B1 cell_fall, slew 1.5 ns, load 0.0005 pF) is a near-zero reference: PASS

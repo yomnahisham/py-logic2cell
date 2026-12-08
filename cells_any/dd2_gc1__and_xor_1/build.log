@@ -1,0 +1,559 @@
+build and_xor_1.json, style handout, git:0694ca8-dirty, 2026-12-08 18:47 UTC
+
+== 1. request
+name dd2_gc1__and_xor_1, id ANY-and_xor_1, inputs A, B, C, output Y, truth table 0x60, sizing hd
+
+== 2. network
+split into stages (4 series orders, ordered stage by stage)
+variant 0: A_b = f(A), 2 fets | B_b = f(B), 2 fets | s6666 = f(A, A_b, B, B_b), 8 fets | Y_b = f(C, s6666), 4 fets | Y = f(Y_b), 2 fets
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate B: B_b - VGND
+    pMOS gate B: B_b - VPWR
+    nMOS gate A: s6666 - n1
+    nMOS gate B: n1 - VGND
+    nMOS gate A_b: s6666 - n2
+    nMOS gate B_b: n2 - VGND
+    pMOS gate A: s6666 - p1
+    pMOS gate B: s6666 - p1
+    pMOS gate A_b: p1 - VPWR
+    pMOS gate B_b: p1 - VPWR
+    nMOS gate C: Y_b - n3
+    nMOS gate s6666: n3 - VGND
+    pMOS gate C: Y_b - VPWR
+    pMOS gate s6666: Y_b - VPWR
+    nMOS gate Y_b: Y - VGND
+    pMOS gate Y_b: Y - VPWR
+variant 1: A_b = f(A), 2 fets | B_b = f(B), 2 fets | s6666 = f(A, A_b, B, B_b), 8 fets | Y_b = f(C, s6666), 4 fets | Y = f(Y_b), 2 fets
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate B: B_b - VGND
+    pMOS gate B: B_b - VPWR
+    nMOS gate A: s6666 - n1
+    nMOS gate B: n1 - VGND
+    nMOS gate A_b: s6666 - n2
+    nMOS gate B_b: n2 - VGND
+    pMOS gate A: s6666 - p1
+    pMOS gate B: s6666 - p1
+    pMOS gate A_b: p1 - VPWR
+    pMOS gate B_b: p1 - VPWR
+    nMOS gate s6666: Y_b - n3
+    nMOS gate C: n3 - VGND
+    pMOS gate C: Y_b - VPWR
+    pMOS gate s6666: Y_b - VPWR
+    nMOS gate Y_b: Y - VGND
+    pMOS gate Y_b: Y - VPWR
+variant 2: A_b = f(A), 2 fets | B_b = f(B), 2 fets | s6666 = f(A, A_b, B, B_b), 8 fets | Y_b = f(C, s6666), 4 fets | Y = f(Y_b), 2 fets
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate B: B_b - VGND
+    pMOS gate B: B_b - VPWR
+    nMOS gate A: s6666 - n1
+    nMOS gate B: n1 - VGND
+    nMOS gate A_b: s6666 - n2
+    nMOS gate B_b: n2 - VGND
+    pMOS gate A_b: s6666 - p1
+    pMOS gate B_b: s6666 - p1
+    pMOS gate A: p1 - VPWR
+    pMOS gate B: p1 - VPWR
+    nMOS gate C: Y_b - n3
+    nMOS gate s6666: n3 - VGND
+    pMOS gate C: Y_b - VPWR
+    pMOS gate s6666: Y_b - VPWR
+    nMOS gate Y_b: Y - VGND
+    pMOS gate Y_b: Y - VPWR
+variant 3: A_b = f(A), 2 fets | B_b = f(B), 2 fets | s6666 = f(A, A_b, B, B_b), 8 fets | Y_b = f(C, s6666), 4 fets | Y = f(Y_b), 2 fets
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate B: B_b - VGND
+    pMOS gate B: B_b - VPWR
+    nMOS gate A: s6666 - n1
+    nMOS gate B: n1 - VGND
+    nMOS gate A_b: s6666 - n2
+    nMOS gate B_b: n2 - VGND
+    pMOS gate A_b: s6666 - p1
+    pMOS gate B_b: s6666 - p1
+    pMOS gate A: p1 - VPWR
+    pMOS gate B: p1 - VPWR
+    nMOS gate s6666: Y_b - n3
+    nMOS gate C: n3 - VGND
+    pMOS gate C: Y_b - VPWR
+    pMOS gate s6666: Y_b - VPWR
+    nMOS gate Y_b: Y - VGND
+    pMOS gate Y_b: Y - VPWR
+
+== 3. switch-level check
+variant 0: every input combination gives the truth table
+variant 1: every input combination gives the truth table
+variant 2: every input combination gives the truth table
+variant 3: every input combination gives the truth table
+widths: NMOS 0.65 um, PMOS 1.0 um
+
+== 4. orders and placement (the 100 with the fewest wires along the row per variant, stage by stage)
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B A A_b B_b | A | n Y VGND Y_b n3 VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p Y VPWR VPWR Y_b VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the s6666 contact
+variant 0 gates A | B_b A_b A B | B s6666 C | Y_b | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND n3 Y_b VGND Y | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B_b contact
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B A A_b B_b | A | n VGND Y Y_b n3 VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p VPWR Y VPWR Y_b VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the Y_b contact
+variant 0 gates Y_b s6666 C | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b s6666 C | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | B_b A_b A B | B s6666 C | Y_b | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND n3 Y_b Y VGND | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B_b contact
+variant 0 gates A | A A_b B_b B | B | C s6666 Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | C s6666 Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates C s6666 Y_b | A | A A_b B_b B | B | n Y_b n3 VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y_b VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates C s6666 Y_b | B | B B_b A_b A | A | n Y_b n3 VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y_b VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | Y_b s6666 C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND n3 Y_b | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR Y_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | Y_b s6666 C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND n3 Y_b | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR Y_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | B | B B_b A_b A | A | n Y VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | B | B B_b A_b A | A | n VGND Y Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y Y_b VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | B | B B_b A_b A | A | n VGND Y Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y Y_b VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C s6666 | B | B B_b A_b A | A | n Y VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b Y_b n3 VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y_b n3 VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B Y_b | s6666 C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR Y_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A Y_b | s6666 C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR Y_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y_b VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates C s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y_b VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b Y_b n3 VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y_b n3 VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | C s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | C s6666 | B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y_b VPWR Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y Y_b VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | C s6666 | B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y Y_b VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b VPWR Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b VPWR Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B A A_b B_b | A | n Y VGND n3 Y_b VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p Y VPWR Y_b VPWR VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the C contact
+variant 1 gates Y_b | s6666 C B | B A A_b B_b | A | n Y VGND Y_b n3 VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p Y VPWR VPWR Y_b VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the s6666 contact
+variant 1 gates A | B_b A_b A B | B C s6666 | Y_b | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND n3 Y_b VGND Y | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B_b contact
+variant 1 gates A | B_b A_b A B | B | s6666 C Y_b | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND Y_b n3 VGND Y | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR VPWR Y_b VPWR Y: cannot draw: no room for the B_b contact
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b B_b VGND n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b B_b VGND n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b VPWR VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: 9.66 um, met1 inside, 6 contacts on the output stage, 48 in all
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: 9.66 um, met1 inside, 9 contacts on the output stage, 51 in all
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: 8.74 um, met1 inside, 6 contacts on the output stage, 46 in all
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: 9.66 um, met1 inside, 6 contacts on the output stage, 48 in all
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: 9.2 um, met1 inside, 9 contacts on the output stage, 48 in all
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: 8.74 um, met1 inside, 9 contacts on the output stage, 49 in all
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: 9.2 um, met1 inside, 9 contacts on the output stage, 45 in all
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: 9.2 um, met1 inside, 9 contacts on the output stage, 45 in all
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: 8.74 um, met1 inside, 6 contacts on the output stage, 46 in all
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A_b contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: 9.2 um, met1 inside, 9 contacts on the output stage, 47 in all
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B_b contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: 9.66 um, met1 inside, 7 contacts on the output stage, 45 in all
+variant 2 gates Y_b s6666 C | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A_b contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 2 gates B | B B_b A_b A | A | C s6666 Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: 9.2 um, met1 inside, 10 contacts on the output stage, 49 in all
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A contact
+variant 2 gates B | B B_b A_b A | A s6666 C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the C contact
+variant 2 gates C s6666 Y_b | A | A A_b B_b B | B | n Y_b n3 VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y_b VPWR Y VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates B | B B_b A_b A | A | Y_b s6666 C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND n3 Y_b | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y VPWR Y_b VPWR: 9.2 um, met1 inside, 10 contacts on the output stage, 52 in all
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A contact
+variant 2 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR VPWR Y: 8.74 um, met1 inside, 6 contacts on the output stage, 48 in all
+variant 2 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y VPWR: 8.74 um, met1 inside, 9 contacts on the output stage, 51 in all
+variant 2 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR VPWR Y: 8.74 um, met1 inside, 6 contacts on the output stage, 50 in all
+variant 2 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR VPWR Y: 8.74 um, met1 inside, 6 contacts on the output stage, 49 in all
+variant 2 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y Y_b VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 2 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y_b VPWR Y: 8.74 um, met1 inside, 9 contacts on the output stage, 53 in all
+variant 2 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y_b Y VPWR: 8.74 um, met1 inside, 8 contacts on the output stage, 50 in all
+variant 2 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y VPWR: 8.74 um, met1 inside, 9 contacts on the output stage, 53 in all
+variant 2 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y VPWR: 8.74 um, met1 inside, 9 contacts on the output stage, 52 in all
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: 9.66 um, met1 inside, 7 contacts on the output stage, 42 in all
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: 9.66 um, met1 inside, 7 contacts on the output stage, 42 in all
+variant 2 gates Y_b s6666 C | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b s6666 C | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A_b contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 2 gates B | B B_b A_b A | A | C s6666 Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: 8.28 um, met1 inside, 10 contacts on the output stage, 47 in all
+variant 2 gates B | B B_b A_b A | A | C s6666 Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: cannot draw: no room for the B contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: 9.66 um, met1 inside, 7 contacts on the output stage, 44 in all
+variant 2 gates Y_b s6666 C | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the C contact
+variant 2 gates Y_b | C s6666 B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the C contact
+variant 2 gates C s6666 Y_b | A | A A_b B_b B | B | n Y_b n3 VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y_b VPWR Y VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 2 gates C s6666 Y_b | A | A A_b B_b B | B | n Y_b n3 VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y_b VPWR Y VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A_b contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A contact
+variant 2 gates A | A A_b B_b B | B s6666 C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 2 gates Y_b s6666 C | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b s6666 C | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b s6666 C | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates Y_b s6666 C | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates C s6666 Y_b | A | A A_b B_b B | B | n Y_b n3 VGND Y A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y_b VPWR Y A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates C s6666 Y_b | A | A A_b B_b B | B | n Y_b n3 VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y_b VPWR Y A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates B | B B_b A_b A | A | Y_b s6666 C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND n3 Y_b | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b Y VPWR Y_b VPWR: 9.2 um, met1 inside, 9 contacts on the output stage, 47 in all
+variant 2 gates B | B B_b A_b A | A | Y_b s6666 C | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y VGND n3 Y_b | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b Y VPWR Y_b VPWR: 8.74 um, met1 inside, 8 contacts on the output stage, 46 in all
+variant 2 gates B | B B_b A_b A | A | Y_b s6666 C | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y VGND n3 Y_b | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y VPWR Y_b VPWR: 8.28 um, met1 inside, 10 contacts on the output stage, 50 in all
+variant 2 gates B | B B_b A_b A | A | Y_b s6666 C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND n3 Y_b | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y VPWR Y_b VPWR: cannot draw: no room for the B contact
+variant 2 gates B | B B_b A_b A | A | C s6666 Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y: 9.66 um, met1 inside, 10 contacts on the output stage, 49 in all
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: 9.66 um, met1 inside, 6 contacts on the output stage, 48 in all
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: 9.2 um, met1 inside, 10 contacts on the output stage, 49 in all
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: 9.66 um, met1 inside, 9 contacts on the output stage, 51 in all
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: 8.74 um, met1 inside, 6 contacts on the output stage, 46 in all
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B contact
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: 8.28 um, met1 inside, 10 contacts on the output stage, 47 in all
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: cannot draw: no room for the B contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: 9.66 um, met1 inside, 6 contacts on the output stage, 48 in all
+variant 3 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the s6666 contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: 8.74 um, met1 inside, 9 contacts on the output stage, 49 in all
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 3 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B contact
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y: 9.66 um, met1 inside, 10 contacts on the output stage, 49 in all
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y_b n3 VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y: 8.74 um, met1 inside, 10 contacts on the output stage, 49 in all
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y_b n3 VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: 8.74 um, met1 inside, 10 contacts on the output stage, 46 in all
+variant 3 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR VPWR Y_b VPWR Y: cannot draw: no room for the A contact
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: cannot draw: no room for the B contact
+variant 3 gates B | B B_b A_b A | A Y_b | s6666 C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y Y_b n3 VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y VPWR Y_b VPWR: cannot draw: no room for the B contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 3 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y_b VPWR Y VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the s6666 contact
+variant 3 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 3 gates Y_b | C s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y VPWR: 9.2 um, met1 inside, 9 contacts on the output stage, 53 in all
+variant 3 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y_b VPWR Y: 9.2 um, met1 inside, 8 contacts on the output stage, 54 in all
+variant 3 gates Y_b | C s6666 | A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y Y_b VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates B | B B_b A_b A | A | s6666 C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y_b Y VPWR: 9.2 um, met1 inside, 8 contacts on the output stage, 53 in all
+variant 3 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the C contact
+variant 3 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b VPWR VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the s6666 contact
+variant 3 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the s6666 contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the C contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: 8.74 um, met1 inside, 6 contacts on the output stage, 46 in all
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B contact
+variant 3 gates A | A A_b B_b B | B C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A_b contact
+variant 3 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y: 8.74 um, met1 inside, 10 contacts on the output stage, 47 in all
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n B_b VGND n1 VGND n2 s6666 n1 VGND A_b Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y: 8.28 um, met1 inside, 10 contacts on the output stage, 47 in all
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y: cannot draw: no room for the B contact
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y: cannot draw: no room for the B contact
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n B_b VGND n1 VGND n2 s6666 n1 VGND A_b Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: 8.28 um, met1 inside, 10 contacts on the output stage, 44 in all
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y_b n3 VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR VPWR Y_b VPWR Y: cannot draw: no room for the B contact
+variant 3 gates A | A A_b B_b B | B | s6666 C Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR VPWR Y_b VPWR Y: cannot draw: no room for the A_b contact
+variant 3 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR VPWR Y_b VPWR Y: cannot draw: no room for the A contact
+variant 3 gates B | B B_b A_b A | A Y_b | s6666 C | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y Y_b n3 VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y VPWR Y_b VPWR: cannot draw: no room for the B_b contact
+variant 3 gates B | B B_b A_b A | A Y_b | s6666 C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y Y_b n3 VGND | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y VPWR Y_b VPWR: cannot draw: no room for the B contact
+variant 3 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b VPWR VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C B | B B_b A_b A | A | n Y VGND Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the s6666 contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n VGND Y Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b A_b VGND n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b C s6666 | A | A A_b B_b B | B | n Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b VPWR A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR: cannot draw: no room for the C contact
+variant 3 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b | s6666 C A | A A_b B_b B | B | n Y VGND Y_b n3 VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y VPWR Y_b VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the Y_b contact
+variant 3 gates C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y_b VPWR Y VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 3 gates C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y_b VPWR Y VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b: cannot draw: no room for the s6666 contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B_b contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND n3 Y_b VGND Y | p B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the B contact
+variant 3 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 3 gates B | B B_b A_b A | A C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND n3 Y_b Y VGND | p VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the B contact
+variant 3 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: 8.74 um, met1 inside, 10 contacts on the output stage, 49 in all
+variant 3 gates Y_b | s6666 C B | B B_b A_b A | A | n VGND Y Y_b n3 VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR VPWR Y_b VPWR B_b VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR: 8.74 um, met1 inside, 10 contacts on the output stage, 49 in all
+variant 3 gates Y_b C s6666 | B | B B_b A_b A | A | n Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b VPWR B_b VPWR VPWR p1 s6666 p1 VPWR A_b VPWR: cannot draw: no room for the C contact
+variant 3 gates A | A A_b B_b B | B C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A_b contact
+variant 3 gates A | A A_b B_b B | B C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND n3 Y_b Y VGND | p A_b VPWR VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR Y VPWR: cannot draw: no room for the A contact
+variant 3 gates A | A A_b B_b B | B C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND n3 Y_b VGND Y | p VPWR A_b VPWR p1 s6666 p1 VPWR B_b VPWR Y_b VPWR VPWR Y: cannot draw: no room for the A contact
+variant 3 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y | p VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b VPWR Y_b VPWR Y: cannot draw: no room for the A contact
+variant 3 gates A | A A_b B_b B | B | s6666 C Y_b | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b Y_b n3 VGND Y | p VPWR A_b VPWR p1 s6666 p1 VPWR VPWR B_b VPWR Y_b VPWR Y: cannot draw: no room for the A contact
+variant 3 gates B | B B_b A_b A | A | s6666 C Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y | p VPWR B_b VPWR p1 s6666 p1 VPWR VPWR A_b VPWR Y_b VPWR Y: cannot draw: no room for the B contact
+every order needs met1: the 5 narrowest again, up to 60 more widenings each, for li alone
+
+== 5. chosen layout
+variant 2, gates B | B B_b A_b A | A | Y_b s6666 C: li only beats met1, then the narrowest, then the most contacts on the output stage, then the most contacts, the first found on a tie
+width 8.28 um (18 sites), diffusion 0.295 .. 7.985
+gates   B@0.63  |@1.22  B@1.81  B_b@2.65  A_b@3.49  A@4.09  |@4.62  A@5.15  |@5.68  Y_b@6.21  s6666@6.93  C@7.65
+nMOS columns:
+    B_b@0.42 narrow contacts y=[0.74]
+    VGND@0.9 wide contacts y=[0.4, 0.74]
+    n1@1.54 wide contacts y=[0.4, 0.74]
+    VGND@2.23 narrow contacts y=[0.4]
+    n2@3.07 no contact
+    s6666@3.79 wide contacts y=[0.74]
+    n1@4.33 narrow contacts y=[0.74]
+    A_b@4.91 narrow contacts y=[0.74]
+    VGND@5.39 narrow contacts y=[0.4, 0.74]
+    Y@5.97 wide contacts y=[0.4, 0.74]
+    VGND@6.57 wide contacts y=[0.4, 0.74]
+    n3@7.29 no contact
+    Y_b@7.86 wide contacts y=[0.4, 0.74]
+    lane n1 x 1.375 .. 2.655, inner edge, y 0.735 .. 0.905
+    lane n1 x 2.485 .. 4.415, outer edge, y 0.255 .. 0.425
+    jog n1 at x 2.57
+pMOS columns:
+    B_b@0.42 wide contacts y=[1.66, 2.0, 2.34]
+    VPWR@0.9 narrow contacts y=[1.66, 2.0, 2.34]
+    VPWR@1.54 no contact
+    p1@2.23 narrow contacts y=[1.66, 2.0]
+    s6666@3.07 wide contacts y=[1.66, 2.0]
+    p1@3.79 narrow contacts y=[1.66, 2.0]
+    VPWR@4.33 narrow contacts y=[1.66, 2.0, 2.34]
+    A_b@4.91 wide contacts y=[1.66, 2.0, 2.34]
+    VPWR@5.39 narrow contacts y=[1.66, 2.0, 2.34]
+    Y@5.97 wide contacts y=[1.66, 2.0, 2.34]
+    VPWR@6.57 narrow contacts y=[1.66, 2.0, 2.34]
+    Y_b@7.29 wide contacts y=[1.66, 2.0, 2.34]
+    VPWR@7.86 narrow contacts y=[1.66, 2.0, 2.34]
+    lane p1 x 2.145 .. 3.875, outer edge, y 2.295 .. 2.465
+poly contact B@0.76 for gates 0..0, narrow pad
+poly contact B@1.81 for gates 2..2, wide pad
+poly contact B_b@2.65 for gates 3..3, wide pad
+poly contact A_b@3.49 for gates 4..4, wide pad
+poly contact A@4.09 for gates 5..5, wide pad
+poly contact A@5.55 for gates 7..7, wide pad
+poly contact Y_b@6.31 for gates 9..9, narrow pad
+poly contact s6666@6.79 for gates 10..10, wide pad
+poly contact C@7.65 for gates 11..11, narrow pad
+crossing B_b at x 0.42
+crossing s6666 at x 3.07
+crossing A_b at x 4.91
+crossing Y at x 5.97
+crossing Y_b at x 7.29
+met1 bridge A: mcons at [4.09, 5.55], track 1
+met1 bridge A_b: mcons at [3.49, 4.91], track 3
+met1 bridge B_b: mcons at [0.42, 2.65], track 0
+met1 bridge Y_b: mcons at [6.31, 7.29], track 3
+met1 bridge s6666: mcons at [3.07, 6.79], track 2
+
+== 6. checks
+DRC (Magic, in a row with tap cells): 0 errors
+LVS (Netgen): match; RC-LVS: match
+abutment: pass, 0 errors
+layer check: pass
+simulation (ngspice): pass
+
+== 7. response
+pass, 18 sites, 22.5216 um2

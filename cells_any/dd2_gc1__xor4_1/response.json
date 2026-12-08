@@ -1,0 +1,7 @@
+{
+  "request_id": "ANY-xor4_1",
+  "status": "fail",
+  "reason": "a network of 9 stages, and none of the 400 orders tried can be drawn in one row: A | A A_b sc33c_b sc33c | sc33c B | B B_b s0ff0_b s0ff0 | s0ff0 C | C C_b D_b D | D: cannot route Y between the rows on li; A | A A_b sc33c_b sc33c | sc33c B | B B_b s0ff0_b s0ff0 | s0ff0 D | D D_b C_b C | C: cannot route Y between the rows on li",
+  "cell": "dd2_gc1__xor4_1",
+  "tool_version": "git:0694ca8-dirty"
+}

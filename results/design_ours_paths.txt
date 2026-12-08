@@ -1,0 +1,21 @@
+Worst paths of SPM on HD and on HD plus our cells (netlists and library of results/design_ours.txt), OpenSTA in dd2-opensta
+clock 1250 ps, driving cell sky130_fd_sc_hd__inv_1, output load 33.44 fF (Tutorial 4's files)
+
+path                   mapping       arrival ns   launch  buffers     ours       hd  cells after the launch
+worst                  hd                0.7728   0.3466   0.1611   0.0000   0.2651  _561_ -> _562_: a21o_1 clkbuf_1 and2_1 clkbuf_1
+worst                  hd_plus_ours      0.9161   0.0113   0.6868   0.1572   0.0606  y -> _446_: buf_2 clkbuf_1 clkbuf_1 dd2_gc1__f077f_1 inv_2
+from an input          hd                0.6825   0.0800   0.3469   0.0000   0.2556  y -> _562_: clkbuf_1 nand3_1 and2_1 clkbuf_1
+from an input          hd_plus_ours      0.9161   0.0113   0.6868   0.1572   0.0606  y -> _446_: buf_2 clkbuf_1 clkbuf_1 dd2_gc1__f077f_1 inv_2
+register to register   hd                0.7728   0.3466   0.1611   0.0000   0.2651  _561_ -> _562_: a21o_1 clkbuf_1 and2_1 clkbuf_1
+register to register   hd_plus_ours      0.7601   0.3470   0.1863   0.0851   0.1417  _507_ -> _508_: a21o_1 buf_2 dd2_gc1__and2_1 clkbuf_1
+
+change with our cells in the library (hd_plus_ours - hd), ps:
+  worst                   +143.3: launch  -335.3, buffers  +525.7, the other cells (ours and HD's)   -47.1
+  from an input           +233.6: launch   -68.7, buffers  +339.9, the other cells (ours and HD's)   -37.6
+  register to register     -12.7: launch    +0.4, buffers   +25.2, the other cells (ours and HD's)   -38.3
+
+our cells on the worst path of hd_plus_ours: 1
+  dd2_gc1__f077f_1 (_409_): 0.1572 ns
+buffers on it: 3 (0.6868 ns of 0.9161 ns)
+
+the parts of every path add up to its arrival time: PASS

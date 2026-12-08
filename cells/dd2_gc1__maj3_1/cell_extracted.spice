@@ -1,0 +1,17 @@
+* NGSPICE file created from dd2_gc1__maj3_1.ext - technology: sky130A
+
+.subckt dd2_gc1__maj3_1 B C A Y VGND VPWR VPB VNB
+X0 a_243_297# B a_495_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.255 pd=1.51 as=0.225 ps=1.45 w=1 l=0.15
+X1 VPWR Y_b Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.255 pd=1.51 as=0.26 ps=2.52 w=1 l=0.15
+X2 a_243_47# B VGND VNB sky130_fd_pr__nfet_01v8 ad=0.16575 pd=1.16 as=0.16575 ps=1.16 w=0.65 l=0.15
+X3 VGND Y_b Y VNB sky130_fd_pr__nfet_01v8 ad=0.16575 pd=1.16 as=0.169 ps=1.82 w=0.65 l=0.15
+X4 a_243_297# B VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.255 pd=1.51 as=0.255 ps=1.51 w=1 l=0.15
+X5 Y_b C a_243_47# VNB sky130_fd_pr__nfet_01v8 ad=0.14625 pd=1.1 as=0.16575 ps=1.16 w=0.65 l=0.15
+X6 a_495_47# A Y_b VNB sky130_fd_pr__nfet_01v8 ad=0.14625 pd=1.1 as=0.14625 ps=1.1 w=0.65 l=0.15
+X7 VPWR A a_243_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.255 ps=1.51 w=1 l=0.15
+X8 Y_b C a_243_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.225 pd=1.45 as=0.255 ps=1.51 w=1 l=0.15
+X9 VGND B a_495_47# VNB sky130_fd_pr__nfet_01v8 ad=0.16575 pd=1.16 as=0.14625 ps=1.1 w=0.65 l=0.15
+X10 a_243_47# A VGND VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.16575 ps=1.16 w=0.65 l=0.15
+X11 a_495_297# A Y_b VPB sky130_fd_pr__pfet_01v8_hvt ad=0.225 pd=1.45 as=0.225 ps=1.45 w=1 l=0.15
+.ends
+

@@ -11,10 +11,12 @@ TUT2     ?=
 ROUNDS   ?= 2
 PER_ROUND ?= 3
 
-.PHONY: setup check test all real full demo demo2 loop clean table5 gls gls-real
+.PHONY: setup check test all real full demo demo2 loop clean table5 gls gls-real report
 
 PDK      ?= $(firstword $(wildcard $(PDK_ROOT)/sky130A $(PDK_ROOT)/ciel/sky130/versions/*/sky130A))
 PY       := .venv/bin/python
+# the container with Magic, Netgen and the fixed ngspice; src/cell/tools.py reads the same variable
+export LAYOUT_IMAGE ?= dd2-layout-tools
 export HD_LIB_FULL ?= pdk/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 
 setup:            ## environment, and links to the PDK and the given files
@@ -23,8 +25,8 @@ setup:            ## environment, and links to the PDK and the given files
 	ln -sfn $(GIVEN) given
 	test -d .venv || python3 -m venv .venv
 	$(PY) -m pip install -q -r requirements.txt
-	docker run --rm dd2-layout-tools test -x /opt/dd2/stress_test/check_stress.sh 2>/dev/null \
-		|| docker build -t dd2-layout-tools $(GIVEN)/../container
+	docker run --rm $(LAYOUT_IMAGE) test -x /opt/dd2/stress_test/check_stress.sh 2>/dev/null \
+		|| docker build -t $(LAYOUT_IMAGE) $(GIVEN)/../container
 	docker build -q -t dd2-yosys docker/yosys
 	docker build -q -t dd2-opensta docker/opensta
 	docker build -q -t dd2-ngspice-stock docker/ngspice-stock
@@ -32,20 +34,22 @@ setup:            ## environment, and links to the PDK and the given files
 check:            ## tool versions, PDK, and the ngspice stress test for Option 1
 	@test -d pdk || (echo "pdk link missing: run make setup" && exit 1)
 	@test -f given/hd_reduced.lib || (echo "given files missing: run make setup" && exit 1)
-	yosys -V
-	iverilog -V 2>/dev/null | head -1
-	$(PY) --version
-	docker run --rm dd2-layout-tools magic --version
-	docker run --rm dd2-layout-tools netgen -batch quit
-	docker run --rm dd2-layout-tools /opt/dd2/stress_test/check_stress.sh
+	docker run --rm $(LAYOUT_IMAGE) /opt/dd2/stress_test/check_stress.sh
 	docker run --rm dd2-yosys yosys -V | grep -q "Yosys 0.33" || (echo "dd2-yosys is not Yosys 0.33" && exit 1)
+	$(PY) -m src.common.versions      # every tool's version, to results/tool_versions.txt
 	@echo "check: OK"
 
 test:             ## every test, including the broken cases in tests/broken/
-	$(PY) -m src.hd.liberty_writer --limit 10    # the Liberty the mapping test reads, else it skips
+	@mkdir -p build && git status --porcelain > build/.before_test
+	# the Liberty the mapping test reads, else it skips: the same command as in `all`, so the committed
+	# libs/new_cells.lib comes out as it is
+	$(PY) -m src.hd.liberty_writer --final-set
 	$(PY) -m src.cell.characterize hd inv_1 --grid 2 --tag _test > /dev/null    # SA/SB of inv_1 for test_characterize, else it skips
 	$(PY) -m pytest -q tests
 	$(PY) src/frame_check.py
+	$(PY) src/ai_log_check.py --check > /dev/null     # cross-references of the AI logs; writes nothing
+	@git status --porcelain | diff build/.before_test - \
+		|| (echo "make test changed files outside build/ (lines above): a test must not touch committed outputs" && exit 1)
 
 
 all:              ## the whole flow with estimated areas (about 20-30 min)
@@ -130,8 +134,8 @@ table5:           ## the characterizer validation of Table 5 (option 1 handout, 
 	! $(PY) -m src.cell.char_validate --full-ramp                                      # the broken case must fail
 	$(PY) -m src.cell.liberty_write validation
 	$(PY) -m src.cell.liberty_check libs/char_validation.lib build/sta/hd_tt_ours.lib
-	mkdir -p build && docker run --rm dd2-layout-tools tar -C /opt/dd2 -c stress_test | tar -C build -x
-	for i in dd2-layout-tools dd2-ngspice-stock; do echo "== $$i"; \
+	mkdir -p build && docker run --rm $(LAYOUT_IMAGE) tar -C /opt/dd2 -c stress_test | tar -C build -x
+	for i in $(LAYOUT_IMAGE) dd2-ngspice-stock; do echo "== $$i"; \
 		docker run --rm -v "$(CURDIR)/build/stress_test:/st" $$i sh /st/check_stress.sh; echo "exit $$?"; \
 	done > results/ngspice_builds.txt
 
@@ -143,6 +147,10 @@ gls:              ## gate-level simulation of SPM and the multiplier: make gls T
 gls-real:         ## the same with the real-cell library (after make real)
 	@test -n "$(TUT2)" -a -n "$(TUT4)" || (echo "usage: make gls-real TUT2=... TUT4=..."; exit 1)
 	$(PY) -m src.hd.gls --tut2 "$(TUT2)" --tut4 "$(TUT4)" --real
+
+report:           ## report/report.pdf and report/ai_report.pdf from their sources and results/ (needs typst)
+	$(PY) src/ai_log_check.py > /dev/null     # the counts the AI report reads
+	$(PY) src/report_build.py
 
 clean:            ## removes build/ only; cells/ and results/ are committed outputs
 	rm -rf build
