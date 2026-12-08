@@ -1,0 +1,5 @@
+ABC command line: "cec build/equiv/fir10_real_A_gold.comb.blif build/equiv/fir10_real_A_gate.comb.blif".
+
+Networks are equivalent.  Time =     0.86 sec
+
+PASS: 176 registers cut, equivalent

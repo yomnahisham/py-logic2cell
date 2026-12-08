@@ -1,0 +1,11 @@
+* NGSPICE file created from dd2_gc1__o21ai_1.ext - technology: sky130A
+
+.subckt dd2_gc1__o21ai_1 B1 A2 A1 Y VGND VPWR VPB VNB
+X0 a_160_47# B1 Y VNB sky130_fd_pr__nfet_01v8 ad=0.14625 pd=1.1 as=0.169 ps=1.82 w=0.65 l=0.15
+X1 VGND A2 a_160_47# VNB sky130_fd_pr__nfet_01v8 ad=0.08775 pd=0.92 as=0.14625 ps=1.1 w=0.65 l=0.15
+X2 a_160_47# A1 VGND VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.08775 ps=0.92 w=0.65 l=0.15
+X3 Y B1 VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.195 pd=1.45 as=0.182 ps=1.92 w=0.7 l=0.15
+X4 VPWR A1 a_280_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.135 ps=1.27 w=1 l=0.15
+X5 a_280_297# A2 Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.135 pd=1.27 as=0.195 ps=1.45 w=1 l=0.15
+.ends
+

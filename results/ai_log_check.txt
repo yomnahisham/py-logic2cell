@@ -1,0 +1,11 @@
+as of commit babaecd
+use log: 59 entries; mistakes log: 43 entries
+broken references: 5, of which listed in ai/open_references.md: 5
+  open   5f103ba: commit cited by Y-009 in ai/use_log.md; not a commit of this repository
+  open   AS-013: cited by AS-M12 in ai/mistakes_log.md; no such entry in ai/use_log.md
+  open   AS-016: cited by AS-M14 in ai/mistakes_log.md; no such entry in ai/use_log.md
+  open   AS-020: cited by AS-M15 in ai/mistakes_log.md; no such entry in ai/use_log.md
+  open   any-function-wip: branch named in the logs; not in this repository or its remotes
+use-log entries that name no commit: 16 (M2-001, M2-002, A-003, A-004, A-005, A-006, A-007, J-006, J-007, J-008, M2-010, M2-012, M2-013, Y-008, Y-010, AS-014)
+commits (all branches, merges left out): 157; with an AI trailer: 83; without one but cited by a use-log entry: 33; neither: 41
+result: PASS

@@ -1,0 +1,62 @@
+{
+  "cell": "dd2_gc1__nor3_1_stack",
+  "truth_table": "0x01",
+  "verilog": {
+    "table": "0x01",
+    "match": true
+  },
+  "liberty": {
+    "table": "0x01",
+    "match": true
+  },
+  "model": "pass",
+  "round_trip": {
+    "free_A": {
+      "equivalent": true,
+      "our_cell_instances": 0,
+      "cells": 1,
+      "area_um2": 5.0048,
+      "cells_used": {
+        "sky130_fd_sc_hd__nor3_1": 1
+      }
+    },
+    "free_B": {
+      "equivalent": true,
+      "our_cell_instances": 0,
+      "cells": 1,
+      "area_um2": 5.0048,
+      "cells_used": {
+        "sky130_fd_sc_hd__nor3_1": 1
+      }
+    },
+    "forced_A": {
+      "equivalent": true,
+      "our_cell_instances": 1,
+      "cells": 1,
+      "area_um2": 12.512,
+      "cells_used": {
+        "dd2_gc1__nor3_1_stack": 1
+      }
+    },
+    "forced_B": {
+      "equivalent": true,
+      "our_cell_instances": 1,
+      "cells": 1,
+      "area_um2": 12.512,
+      "cells_used": {
+        "dd2_gc1__nor3_1_stack": 1
+      }
+    },
+    "chosen_freely": false,
+    "pass": false,
+    "forced_pass": true,
+    "result": "forced only",
+    "our_area_um2": 12.512,
+    "instead_of": {
+      "cells": {
+        "sky130_fd_sc_hd__nor3_1": 1
+      },
+      "area_um2": 5.0048
+    }
+  }
+}

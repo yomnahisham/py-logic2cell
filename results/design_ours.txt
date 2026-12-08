@@ -1,0 +1,16 @@
+SPM mapped onto HD plus our generated cells (section 4 step 9): Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101); OpenSTA in dd2-opensta
+settings from Tutorial 4's files: ABC -D 1250 ps (also the clock period), driving cell sky130_fd_sc_hd__inv_1, output load 33.44 fF
+library build/sta/hd_plus_ours.lib: sky130_fd_sc_hd__tt_025C_1v80.lib plus 32 cells from cells/*/cell.lib, ngspice sha256 81a8991415fbee4065e1e54fcdf68ac67183eb9b1d2c4119c252066d370705ad
+
+hd            worst path 0.7728 ns, worst slack +0.3623 ns, 329 cells, area 2952.832000 um2, _561_ -> _562_
+hd_plus_ours  worst path 0.9161 ns, worst slack +0.2695 ns, 302 cells, area 3011.638400 um2, y -> _446_
+
+change in worst delay: +143.3 ps (+18.54%); area +58.806 um2
+
+our cells chosen by ABC: 33 instances of 3 cells
+  dd2_gc1__f077f_1           31
+  dd2_gc1__nand3_1           1
+  dd2_gc1__and2_1            1
+  not used: dd2_gc1__a21o_1, dd2_gc1__a21o_1_hd, dd2_gc1__a21oi_1, dd2_gc1__a22oi_1, dd2_gc1__a31oi_1, dd2_gc1__and_a_or_b_cd, dd2_gc1__f0017_1, dd2_gc1__f001f_1, dd2_gc1__f011f_1, dd2_gc1__f07ff_1, dd2_gc1__f0eef_1, dd2_gc1__f17_1, dd2_gc1__f17ff_1, dd2_gc1__f2b_1, dd2_gc1__inv_1, dd2_gc1__maj3_1, dd2_gc1__mux2_1, dd2_gc1__mux2_1_hd, dd2_gc1__nand2_1, dd2_gc1__nor2_1, dd2_gc1__nor3_1, dd2_gc1__nor3_1_stack, dd2_gc1__o21ai_1, dd2_gc1__o22ai_1, dd2_gc1__o31ai_1, dd2_gc1__or_a_and_b_cd, dd2_gc1__or_and_maj, dd2_gc1__or_and_maj_n, dd2_gc1__xor2_1
+
+design mapped with at least one generated cell and timed: PASS

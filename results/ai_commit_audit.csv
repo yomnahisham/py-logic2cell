@@ -1,0 +1,158 @@
+commit,date,ai_trailer,cited_by,subject
+babaecd,2026-12-08,Claude Code/Claude Fable 5.2,,Name the commit of MS-006 and refresh the audit
+0430f28,2026-12-08,Claude Code/Claude Fable 5.2,MS-006,Check the AI logs' cross-references and audit commit trailers
+7920f61,2026-12-08,Claude Code/Claude Fable 5.2,MS-005,Commit the evidence the README refers to
+502e44e,2026-12-08,Claude Code/Claude Fable 5.2,MS-004,Keep test runs off committed files and put versions on record
+cee80af,2026-12-08,Claude Code/Claude Fable 5.2,MS-003,Report the round trip as the handout defines it
+b497cc4,2026-12-08,Claude Code/Claude Fable 5.2,MS-002,Fail LVS when two pins are attached to each other's transistors
+6ade887,2026-12-08,Claude Code/Claude Fable 5.2,,Log the equivalence-check fix and the mistakes found on the way
+465ad98,2026-12-08,Claude Code/Claude Fable 5.2,MS-001,Make the netlist equivalence check compare two networks
+f965501,2026-11-12,,,FinalAi report and final-set analysis
+9c2dcda,2026-11-11,Claude Code/claude-opus-5-5,,Name Ali in the AI use log instead of Member 2
+f8eaaec,2026-11-11,Claude Code/claude-opus-5-5,,"Analyse the final set: shared logic per cell, and pic16 and p16c5x"
+abbd596,2026-11-11,,,updated AI logs
+c140805,2026-11-11,,,Add Yomna's AI use and mistakes log entries
+d1ce72c,2026-11-11,,,updated Readme
+e2de8d4,2026-11-11,Claude Code/claude-opus-5-5,,"Analyse the final set: shared logic per cell, and pic16 and p16c5x"
+487a5af,2026-11-11,,,added run expression to run complete flow for 1 boolean function
+30d679b,2026-11-11,co-author line,,Integrate final (#3)
+f6a3b1c,2026-11-11,,Y-007,"Try several met1 crossing places, replan band joins around them, pin the output on its own PMOS column; build f02ab in 8 sites"
+7e3306d,2026-11-11,,Y-005,"make loop on cpu8 (1 round, nothing to gain) and dsp8 (2 rounds: f001f kept, -1.65% area, -0.67% power)"
+b9b75e3,2026-11-10,,Y-005,"make loop: one design through Option 2 and Option 1 in rounds, new design each round"
+1bcfa37,2026-11-10,,Y-005,Report and README: Option 2's results with real cells and the PPA table; make real ends with the PPA
+53926a8,2026-11-10,,Y-005,"PPA of the required designs before and after the final set: area, worst delay and power"
+c0e4015,2026-11-10,,Y-004,Write power into the cells' Liberty with a note on its accuracy; cap and retry the characterizer's ngspice runs
+f7c3e6d,2026-11-10,,Y-004,Measure power in the characterizer and validate it against HD; keep it out of the cells' Liberty
+88802d5,2026-11-10,,Y-006,Compare the delivered candidates with cellweaver too: ours is narrower on all 29 functions
+85ba98c,2026-11-10,,Y-002,Deliver f0eef: all six final-set cells are real; Option 2's real-area results with the full set
+7b28fe9,2026-11-10,,Y-003,"Option 2 step 11 with the delivered cells: Table 5, best of both, curve, 30% experiment and STA with real areas"
+44fffda,2026-11-10,,Y-002,"Deliver the final set's f2b, f0017 and f07ff: Option 2's intake takes 5 of its 6 cells"
+242bc95,2026-11-10,,Y-003,"Swap search after the greedy selection, reported beside it"
+ee66034,2026-11-10,,,Keep Table 6's per-pin timing apart from table6_timing's output; list Abdelrahman's commands in the README
+296f362,2026-11-10,Claude Code/Claude Opus 5.5,,"Add test-cell characterization, cell Liberty, Table 6 timing and SPM on our cells"
+ce100ed,2026-11-09,Claude Code/Claude Opus 5.5,,Give SA/SB to the inner gates of multi-stage cells
+d4a898a,2026-11-10,,,Report and README: the candidates delivered with met1 where li cannot
+2f3a9c2,2026-11-10,,Y-003,"Option 2's intake: 5 of the 10 candidates are real cells (f001f, f011f, f17ff, f077f, f17)"
+4e24158,2026-11-10,,Y-002,"Deliver candidates f011f and f17ff, 8 sites each, joined on met1 where li cannot"
+634e25d,2026-11-10,,Y-002,"Cross between the rows on met1 where li cannot, retry on met1 before splitting"
+9210f54,2026-11-10,,,feat: gate-level simulation
+717efda,2026-11-10,co-author line,,Shorten GLS check summary
+89a34c0,2026-11-10,co-author line,,Record GLS validation results
+3122bf1,2026-11-10,co-author line,J-011,Add gate-level simulation checks
+5e1936f,2026-11-10,,Y-003,"Option 2's intake of the delivered cells: f001f, f077f and f17 accepted"
+90a3839,2026-11-10,,Y-002,"Deliver nor3_1 with the stack sizing, bound the met1 bridge search, fill the report's sizing and comparison"
+ae89978,2026-11-10,Claude Code/Claude Opus 5.5,,"Add cell Liberty files, Table 6 timing and SPM results on our cells"
+c828906,2026-11-10,Claude Code/Claude Opus 5.5,,"Add test-cell characterization, cell Liberty, Table 6 timing and SPM on our cells"
+632390c,2026-11-10,,,feat: select and use extended cells
+b6f9378,2026-11-10,co-author line,,Clarify analysis flow log
+45f20f9,2026-11-10,co-author line,J-010,Log analysis module build
+5021a17,2026-11-10,co-author line,,Log Claude build for Liberty push
+07c4459,2026-11-09,co-author line,,Record real-library fix validation
+f60f3c4,2026-11-09,co-author line,J-009,Drop failed cells from real Liberty
+e6e9a6a,2026-11-09,co-author line,,Log failed real-cell handling
+aea8e81,2026-11-09,,Y-001,Regenerate libs/new_cells.lib with the writer's current header
+6a1873f,2026-11-09,,Y-001,Run Option 2's real-cell steps after Option 1 delivers; make test writes inv_1's SA/SB so no test skips
+96ac1ae,2026-11-09,,Y-001,"Generate Table 4 from the cells, pair folded fingers in stress.py, fix make all for a clean checkout"
+ab76716,2026-11-09,,,"Rebuild and deliver the reference, Table 6 and candidate cells"
+2ff1c71,2026-11-09,,,"Deliver cells: characterize, Liberty and Verilog views, model check, round trip, design use"
+49b1845,2026-11-09,,,"Rework layout and network: HD-style pads, per-row breaks, unequal folding, met1 row bridges, split fallback"
+8a1cba5,2026-11-09,Claude Code/Claude Opus 5.5,,Give SA/SB to the inner gates of multi-stage cells
+dd24f54,2026-11-09,Claude Code/Claude Opus 5.5,,Log AI use for the any-design demo
+f0670bb,2026-11-09,Claude Code/Claude Opus 5.5,,"Run the demo on any design file, Verilog or SystemVerilog"
+828c046,2026-11-06,Claude Code/Claude Opus 5.5,,Log AI use for the M3 Member 2 flow
+41f32f8,2026-11-06,Claude Code/Claude Opus 5.5,,"Record OpenSTA worst delays, the 30% experiment and the per-design analysis"
+76ccfed,2026-11-06,Claude Code/Claude Opus 5.5,M2-011,"Add the 30% experiment, OpenSTA worst delay, the one-design demo and the per-design analysis"
+9a98142,2026-11-06,Claude Code/Claude Opus 5.5,M2-011,Take in real cells from Option 1 and put them in place of the estimates
+46363a3,2026-11-06,Claude Code/Claude Opus 5.5,,Log AI use for the writer options
+9c5412c,2026-11-06,Claude Code/Claude Opus 5.5,,"Add --out, --scale and --final-set to the Liberty and request writers"
+6326eba,2026-11-03,co-author line,AS-001 AS-002 AS-003 AS-004 AS-005 AS-006 AS-007 AS-008 AS-009 AS-010 AS-012,Integrate cp2 (#2)
+5956624,2026-11-03,,,"Rerun Table 5 on one machine, write ngspice_builds.txt from make table5"
+834c7d5,2026-11-03,,,Rebuild every cell with the current flow
+66640fd,2026-11-03,,,"Fail LVS on a disconnected node, add the RC-LVS broken case"
+a5f3b92,2026-11-03,Claude Code/Claude Opus 5.5,,Add the analysis of our cells against HD
+7bd8d9e,2026-11-03,Claude Code/Claude Opus 5.5,,Add the SPM design-level row of Table 5
+3af2c16,2026-11-03,Claude Code/Claude Opus 5.5,,Add o31ai_1 as our test cell and fix Magic on HD pin boxes
+a5c08bb,2026-11-03,Claude Code/Claude Opus 5.5,A-002,Characterize our reference cells and compare them with HD
+614765f,2026-11-03,,,feat: table5 test
+619938c,2026-11-03,,,feat: table 5 reproduced
+0466bf3,2026-11-03,co-author line,,Log Table 5 equivalence work
+6a6cf99,2026-11-03,co-author line,,Log CEC equivalence change
+301a59c,2026-11-03,,AS-012,updated Make file for section 5 includeing ng-spice stock and liberty opensta
+8cc4278,2026-11-03,,AS-012,Added liberty file writer and syntax checker
+f29b489,2026-11-03,,AS-012,ran with ng stock build for comparison
+2c63361,2026-11-03,co-author line,,Record incomplete write_cuts check
+37bb32c,2026-11-03,co-author line,,Consolidate AI use log entries
+0398602,2026-11-03,,AS-012,updated char output
+271b034,2026-11-03,,AS-012,fixed charchterizer to read the Side-input rule from the HD header
+2d28837,2026-11-02,,,feat: extended library mapping
+dc5af31,2026-11-02,co-author line,,Rename mapping package
+6c5096a,2026-11-02,co-author line,,Map designs with extended library
+5bea4d3,2026-11-02,co-author line,,Add extended mapping module
+ac55691,2026-11-02,co-author line,,Log README documentation update
+4edd48f,2026-11-02,co-author line,J-005,Document Option 2 candidate flow
+42a1c42,2026-11-02,,,"feat: write AIG cut tables, save the liberty output log files"
+ed16f5d,2026-11-02,co-author line,,Merge mapping logs into Table 1
+b1fe088,2026-11-02,co-author line,,Log Table 1 mapping consolidation
+5c08391,2026-11-02,Claude Code/Claude Opus 5.5,,Add the full-ramp broken case of Table 5
+e3bf8be,2026-11-02,Claude Code/Claude Opus 5.5,A-001,Add the characterizer and its Table 5 validation
+a323459,2026-11-02,co-author line,,Complete CSV alignment log
+787084c,2026-11-02,co-author line,,Align cut CSV rows with columns
+3d7a448,2026-11-02,co-author line,,Log cut CSV alignment
+0df9de2,2026-11-02,co-author line,,Record log commit
+2c40552,2026-11-02,co-author line,J-004,Log unintended code change
+857da56,2026-11-01,co-author line,,Restore original container runner
+b67eecf,2026-11-01,co-author line,,Record extraction fix commit
+34d36ef,2026-11-01,co-author line,J-003,Mount PDK at symlink target
+e2cd0b9,2026-11-01,co-author line,,Log Docker extraction diagnosis
+ffd165e,2026-11-01,Claude Code/Claude Opus 5.5,,Log AI use for the handout check
+ae315f5,2026-11-01,Claude Code/Claude Opus 5.5,,Cost every class and write a request for each candidate
+d13e41b,2026-11-01,Claude Code/Claude Opus 5.5,M2-009,Add AIG sizes and totals over all designs to the class summary
+32a3cbe,2026-11-01,Claude Code/Claude Opus 5.5,,Log AI use and mistakes for the Member 2 CP2 work
+caedb70,2026-11-01,Claude Code/Claude Opus 5.5,M2-008,Add Liberty broken cases for Yosys
+0c3fce4,2026-11-01,Claude Code/Claude Opus 5.5,M2-007,Add request and Liberty writers
+ef1b8ce,2026-11-01,Claude Code/Claude Opus 5.5,M2-006,Rank candidates by estimated saving
+d98854e,2026-11-01,Claude Code/Claude Opus 5.5,M2-005,Fit the area model to HD's x1 cells
+167d866,2026-11-01,Claude Code/Claude Opus 5.5,M2-004,Classify cut truth tables up to input order and output inversion
+2c0785d,2026-11-01,Claude Code/Claude Opus 5.5,M2-003,Add cost function for candidate classes
+3ba1b4c,2026-11-01,,,Added tests for multistage and the band search
+336e4c4,2026-11-01,,AS-010,Refrence cells requests and responses + reports updated
+9042285,2026-11-01,,AS-009 AS-010,Table 6 cells created and compared
+84256a6,2026-11-01,,AS-003 AS-004 AS-005 AS-006 AS-007 AS-008,"suports multi-stage, deiffusion breaks, and updated layout for diffusion breaks, multistages, contact placer, met1 when needed, edge switching etc.."
+06785c1,2026-10-31,,,Six refrence cells built results
+2745be7,2026-10-31,,AS-002,adjusted Layout to add a OUter lane for routing
+e335af6,2026-10-31,,AS-001,"Handled variants in build, fixed comapre.py, Added rules, Adjusted layout to take in multiwidth diffusions and try multiple placements for complex routings"
+7ddfa86,2026-10-31,,AS-001,Now produce multiple net variants of the same function to find one that maps exactly to HD for comparison
+a285759,2026-10-28,,,"Fill in README, add design rule table, build the course container in make setup"
+4c6981c,2026-10-27,,,Integrate (#1)
+5e88b20,2026-10-27,,,Rerun checks into results
+bd7958f,2026-10-27,,,Add broken case for the frame check
+721b88d,2026-10-27,,,Build cut truth tables while merging and check them by simulation
+032bbd2,2026-10-27,,,Speed up the redundancy checker and add its Table 4 self-test
+810e98b,2026-10-27,,,fix:ai log updates
+e56b37f,2026-10-27,,,Find the smallest single-stage network from a truth table
+f42fd75,2026-10-27,,,Reproduce Table 1 and the AIGs with Yosys 0.33
+1520535,2026-10-27,,,Read designs and libraries from given/ instead of committed copies
+c32b562,2026-10-27,,,Adjusted the status unknown problem
+b5529b9,2026-10-27,,,Use group prefix dd2_gc1__ for cell names
+0dfbf8d,2026-10-27,,,feat: added cut enumerator and its test. Testcase is working.
+eb62231,2026-10-27,,,"Add cell build driver, reference requests and layout check tests"
+617e2ba,2026-10-27,Claude/Sonnet 5.5,,Write AGENTS.md
+2d3bfbf,2026-10-27,,,Add comparison with installed HD cells
+2aff596,2026-10-27,,,Add abutment check and extracted-netlist simulation
+f02084d,2026-10-27,Claude/Sonnet 5.5,,Write AGENTS.md
+5e643ff,2026-10-27,,,Add HD layout generator and DRC/LVS/RC-LVS checks
+418a994,2026-10-27,Claude/Sonnet 5.5,,Add run_checks.sh and save results of finished steps
+3df59f8,2026-10-27,Claude/Sonnet 5.5 - hvtp removal manually checked,,Add layer check and no-hvtp broken case
+7ab64a4,2026-10-27,,,"Add network builder, switch-level check and Euler ordering"
+9599171,2026-10-27,,,Add cell request reader and response writer
+ffc74a2,2026-10-27,,J-002,feat: extract raw and ABC AIGs
+527e818,2026-10-27,,J-001,feat: table 1 verification
+6298cb2,2026-10-27,Claude/Sonnet 5.5/GPT 5,,Extract reference cells from the PDK/Frame check against plan
+5aee1a6,2026-10-27,Copilot,,Update redundancy self-test report
+3972b09,2026-10-27,Copilot,,Add NPN class checksum
+fea9623,2026-10-27,Copilot,,Record redundancy self-test results
+557b60d,2026-10-27,Copilot,,Wire Member 2 self-checks
+6e81c40,2026-10-27,Claude/Sonnet 5.5,,Record PDK paths and reference cells
+4d0de9a,2026-10-27,Copilot,,Add redundancy classifier
+5dec150,2026-10-27,Copilot SDK in VS Code,,Add Liberty parser and HD class table
+da668ec,2026-10-26,,,Start from repo template; make check runs ngspice stress test
