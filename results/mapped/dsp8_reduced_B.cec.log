@@ -1,0 +1,5 @@
+ABC command line: "cec build/equiv/dsp8_reduced_B_gold.comb.blif build/equiv/dsp8_reduced_B_gate.comb.blif".
+
+Networks are equivalent.  Time =     0.23 sec
+
+PASS: 72 registers cut, equivalent

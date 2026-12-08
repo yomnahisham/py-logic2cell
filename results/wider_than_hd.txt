@@ -1,0 +1,37 @@
+Cells wider than HD's cell of the same function (results/table6_vs_hd.csv), both layouts measured from their shapes (src/cell/wider.py)
+
+dd2_gc1__o21ai_1 (!((A | B) & C)): 5 sites against 4
+                   transistors                columns              span_n_um              span_p_um             bent_gates        largest_bend_um               breaks_n               breaks_p          poly_contacts  contacts_outside_band            met1_inside
+  ours                       6                      3                   1.02                   1.02                      0                    0.0                      0                      0                      3                      0                      0
+  hd                         6                      3                    0.9                    0.9                      1                   0.12                      0                      0                      3                      1                      0
+  cause: HD contacts 1 of its 3 inputs' gates outside the npc band, beside a diffusion row; Table 2 of the handout wants every input pin in the band, so ours are
+  cause: HD bends 1 of its 3 gates between the rows (by up to 0.120 um), so a contact fits beside a gate in one row where the other row is tight; the generator draws every gate straight, with one pitch for both rows
+  mean gate pitch: ours 0.510 um, HD 0.450 um
+
+dd2_gc1__o22ai_1 (!((A | B) & (C | D))): 6 sites against 5
+                   transistors                columns              span_n_um              span_p_um             bent_gates        largest_bend_um               breaks_n               breaks_p          poly_contacts  contacts_outside_band            met1_inside
+  ours                       8                      4                   1.56                   1.56                      0                    0.0                      0                      0                      4                      0                      0
+  hd                         8                      4                   1.36                   1.35                      2                   0.06                      0                      0                      4                      0                      0
+  cause: HD bends 2 of its 4 gates between the rows (by up to 0.060 um), so a contact fits beside a gate in one row where the other row is tight; the generator draws every gate straight, with one pitch for both rows
+  mean gate pitch: ours 0.520 um, HD 0.453 um
+
+dd2_gc1__maj3_1 ((A & B) | (C & (A | B))): 9 sites against 8
+                   transistors                columns              span_n_um              span_p_um             bent_gates        largest_bend_um               breaks_n               breaks_p          poly_contacts  contacts_outside_band            met1_inside
+  ours                      12                      6                   3.18                   3.18                      0                    0.0                      0                      0                      6                      0                      9
+  hd                        14                      7                  2.635                  2.635                      0                    0.0                      0                      0                      4                      0                      0
+  cause: HD joins the gates of one input in poly and contacts them once (4 contacts for 7 gates); ours contacts each gate (6 for 6), and a column with a contact and a crossing beside it is wider
+  mean gate pitch: ours 0.636 um, HD 0.439 um
+
+dd2_gc1__xor2_1 (A ^ B): 9 sites against 7
+                   transistors                columns              span_n_um              span_p_um             bent_gates        largest_bend_um               breaks_n               breaks_p          poly_contacts  contacts_outside_band            met1_inside
+  ours                      12                      6                   2.86                   2.86                      0                    0.0                      1                      1                      6                      0                      9
+  hd                        10                      5                   2.18                    2.2                      0                   0.02                      0                      1                      4                      0                      0
+  cause: our network has 1 more gate column(s): 12 transistors against HD's 10
+  cause: 1 more diffusion break(s): n 1, p 1 against HD's n 0, p 1
+  cause: HD joins the gates of one input in poly and contacts them once (4 contacts for 5 gates); ours contacts each gate (6 for 6), and a column with a contact and a crossing beside it is wider
+  mean gate pitch: ours 0.572 um, HD 0.550 um
+
+HD cells of the 14 pairs with an input contacted outside the npc band: 2 (o21ai_1, mux2_1); ours: none
+HD cells of the 14 pairs with a bent gate: 6 (nor2_1, o21ai_1, a22oi_1, o22ai_1, mux2_1, o31ai_1); ours: none
+
+every wider cell has a measured cause: PASS

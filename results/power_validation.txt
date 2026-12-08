@@ -1,11 +1,15 @@
 Power against the shipped HD Liberty (sky130_fd_sc_hd__tt_025C_1v80.lib), cells inv_1, nand2_1, nor2_1, nand3_1, a21oi_1, o21ai_1
 internal energy error relative to C V^2 / 2 + |HD value| (see the module docstring)
-leakage       34 entries  median |error|  63.42%  largest +402.2% at a21oi_1  A1&A2&B1  
+leakage: DC operating point with the transistors' typical-leakage models (tt_leak, characterize.leak_models); leakage_tt_models: the same with the tt models of the timing runs, as measured before
+leakage rows: ngspice-47 sha256 df719aa2e5b92a23c568d94ab656456f6732470fa56913ccda1d2dae4fbeef67, image dd2-layout-tools-p1:review
+internal power rows: kept from the run before (--leakage-only), not measured again
+leakage       34 entries  median |error|   2.27%  largest -32.0% at nand3_1  !A&!B&!C  
+leakage_tt_models   34 entries  median |error|  63.42%  largest +402.2% at a21oi_1  A1&A2&B1  
 rise_power   126 entries  median |error|  16.94%  largest +148.8% at nand2_1 A  0.122474 0.0005
 fall_power   126 entries  median |error|  15.30%  largest -193.7% at a21oi_1 B1  0.01 0.0005
-  inv_1    internal median   0.79%   leakage median  70.77%
-  nand2_1  internal median  15.46%   leakage median  63.55%
-  nor2_1   internal median  16.91%   leakage median  75.47%
-  nand3_1  internal median  18.30%   leakage median  66.56%
-  a21oi_1  internal median  16.58%   leakage median  63.10%
-  o21ai_1  internal median  19.36%   leakage median  63.28%
+  inv_1    internal median   0.79%   leakage median   1.71%
+  nand2_1  internal median  15.46%   leakage median   3.51%
+  nor2_1   internal median  16.91%   leakage median   1.08%
+  nand3_1  internal median  18.30%   leakage median  12.32%
+  a21oi_1  internal median  16.58%   leakage median   0.94%
+  o21ai_1  internal median  19.36%   leakage median   2.27%

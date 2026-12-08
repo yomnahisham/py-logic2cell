@@ -182,14 +182,64 @@ def nearest(values: list[float], target: float) -> int:
     return min(range(len(values)), key=lambda k: abs(values[k] - target))
 
 
+LEAK_CORNER = "tt_leak"
+# the transistors of the HD cells: without a leakage model for both, the corner below would be `tt` under another name
+LEAK_NEEDED = ("sky130_fd_pr__nfet_01v8__tt_leak.pm3.spice", "sky130_fd_pr__pfet_01v8_hvt__tt_leak.pm3.spice")
+
+
+def leak_corner(tt_text: str, corners: Path, exists=Path.is_file) -> tuple[str, list[str]]:
+    """The PDK's corners/tt.spice with every model file replaced by its typical-leakage model where the
+    PDK has one (<device>__tt_leak beside <device>__tt), every include as an absolute path. Returns the
+    text and the names of the model files put in."""
+    lines, swapped = [], []
+    for line in tt_text.splitlines():
+        m = re.match(r'\s*\.include\s+"([^"]+)"', line)
+        if not m:
+            lines.append(line)
+            continue
+        path = Path(os.path.normpath(corners / m[1]))
+        alt = path.with_name(re.sub(r"__tt(_discrete)?\.(pm3|corner)\.spice$", r"__tt_leak\1.\2.spice", path.name))
+        if alt != path and exists(alt):
+            swapped.append(alt.name)
+            path = alt
+        lines.append(f'.include "{path}"')
+    return "\n".join(lines) + "\n", swapped
+
+
+def leak_models(folder: Path) -> Path:
+    """A model library with one section, LEAK_CORNER: sky130.lib.spice's `tt` with the transistors' leakage
+    models. sky130_fd_pr has, beside each MOSFET's `tt` model, a `tt_leak` model fitted to its off current;
+    the shipped HD Liberty's leakage_power agrees with it (inv_1: -3.4% and -0.1% in its two states) and is 3
+    to 4 times what the `tt` model gives. libs.tech/ngspice has no corner that selects it (its `leak` corner
+    is the worst case, 8 to 25 times the Liberty's), so it is written here, next to the deck."""
+    ng = MODELS.parent
+    text, swapped = leak_corner((ng / "corners/tt.spice").read_text(), ng / "corners")
+    missing = [m for m in LEAK_NEEDED if m not in swapped]
+    if missing:
+        raise RuntimeError(f"the PDK has no typical-leakage model {', '.join(missing)}: leakage cannot be measured as HD's")
+    corner = folder / f"sky130_{LEAK_CORNER}_corner.spice"
+    corner.write_text(text)
+    section = re.search(r"(?ms)^\.lib tt\n(.*?)^\.endl tt", MODELS.read_text())
+    if not section or '.include "corners/tt.spice"' not in section[1]:
+        raise RuntimeError(f"{MODELS}: no `tt` section that includes corners/tt.spice")
+    body = section[1].replace('.include "corners/tt.spice"', f'.include "{corner}"')
+    body = re.sub(r'\.include "(?!/)([^"]+)"', lambda m: f'.include "{ng / m[1]}"', body)
+    lib = folder / f"sky130_{LEAK_CORNER}.lib.spice"
+    lib.write_text(f".lib {LEAK_CORNER}\n{body}.endl {LEAK_CORNER}\n")
+    return lib
+
+
 def leakage(folder: Path, name: str, netlist: str, ports: list[str], inputs: list[str], setup: dict, image: str,
-            tag: str = "") -> dict:
+            tag: str = "", corner: str = LEAK_CORNER) -> dict:
     """Leakage power (nW, the Liberty's leakage_power_unit) in every input state: the DC operating point,
-    VPWR's current times VDD. Keys are the states as Liberty `when` conditions over the inputs."""
+    VPWR's current times VDD, with the transistors' typical-leakage models (leak_models). Keys are the
+    states as Liberty `when` conditions over the inputs. corner="tt" measures with the models of the timing
+    runs, as this function did before: 2 to 4 times below HD's values."""
     vdd = setup["nom_voltage"]
     nets = {p: p for p in ports}
     nets.update(VGND="0", VNB="0", VPWR="VPWR", VPB="VPWR")
-    lines = [f"* {name}: leakage in every input state", f'.lib "{MODELS}" tt', f'.include "{netlist}"',
+    models = f'.lib "{leak_models(folder)}" {LEAK_CORNER}' if corner == LEAK_CORNER else f'.lib "{MODELS}" {corner}'
+    lines = [f"* {name}: leakage in every input state", models, f'.include "{netlist}"',
              f".temp {setup['nom_temperature']:g}", f"VPWR VPWR 0 {vdd:g}",
              # ngspice's default gmin (1e-12 S on every junction) draws 1.8 pA at 1.8 V, more than a cell's
              # leakage in some states (HD's nand2_1 with both inputs low: 30 fW); measure far below it
@@ -200,7 +250,7 @@ def leakage(folder: Path, name: str, netlist: str, ports: list[str], inputs: lis
         lines += [f"alter V{p} dc = {vdd * (state >> k & 1):g}" for k, p in enumerate(inputs)]
         lines += ["op", f"echo STATE {state}", "print i(VPWR)", "destroy all"]
     lines += ["quit", ".endc", ".end"]
-    stem = f"{name}_leakage{tag}"
+    stem = f"{name}_leakage{tag}" + ("" if corner == LEAK_CORNER else f"_{corner}")
     (folder / f"{stem}.spice").write_text("\n".join(lines) + "\n")
     out = run("ngspice", ["-b", f"{stem}.spice"], folder, folder / f"{stem}.log", timeout=600, image=image)
     found = {}
@@ -260,6 +310,7 @@ def characterize(folder: Path, name: str, netlist: str, inputs: list[str], outpu
         result["arcs"].append(dict(pin=arc.pin, output=output, sense=arc.sense, index_1=slews, index_2=loads,
                                    tables=tables, power=power, runs=mine))
     result["leakage_nw"] = leakage(folder, name, netlist, ports, inputs, setup, image, tag)
+    result["leakage_models"] = LEAK_CORNER
     result["errors"] = [f"{r['deck']}: {e}" for r in runs for e in r["errors"]]
     (folder / f"{name}_timing{tag}.json").write_text(json.dumps(result, indent=2) + "\n")
     return result

@@ -53,7 +53,8 @@ def test_sta_script_constrains_every_path():
 
 
 def test_worst_takes_the_largest_arrival():
-    assert worst(REPORT) == dict(worst_delay_ns=0.3456, startpoint="a[0]", endpoint="_1_")
+    found = worst(REPORT)
+    assert (found["worst_delay_ns"], found["startpoint"], found["endpoint"]) == (0.3456, "a[0]", "_1_")
     with pytest.raises(RuntimeError):
         worst("No paths found.")
 

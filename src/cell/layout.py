@@ -111,11 +111,16 @@ WIDEN_STEPS = tuple(round(0.06 * k, 2) for k in range(8))   # extra width (um) t
 MAX_WIDENINGS, MAX_CROSSINGS = 300, 60
 LI_CROSSINGS = 2000     # crossing choices per widening when looking for a plan on li alone (place's li_tries):
                         # and2_1's needs Y_b crossing on its own contact, far down its list
+# The four limits below were set from single cells. results/build_times.txt holds each against what the chosen
+# order of every cell of `make all` needed (src/cell/build_times.py): over the 32 cells the chosen orders took at
+# most 12720 of TRY_BUDGET (xor2_1; the next 2040), 306 of PLACE_BUDGET (f17_1; then 262), 106 of MAX_WIDENINGS
+# (xor2_1; then 50) and 8 of MAX_GROWTH. So none can be lowered below those without losing a delivered layout,
+# and what a lower value would save on the orders that are given up is not measured.
 MAX_GROWTH = 12    # targeted widening rounds after the search above
-PLACE_BUDGET = 400      # layouts drawn per order, over all its widenings: the best orders of o31ai_1 draw
-                        # 262 to 290; a hopeless order of a cell that needs met1 (mux2_1) runs to this limit
-TRY_BUDGET = 20000      # crossing choices per order, drawn or not: xor2_1's best order needs 12240, most of
-                        # them failing at once because a contact finds no room
+PLACE_BUDGET = 400      # layouts drawn per order, over all its widenings; a hopeless order of a cell that
+                        # needs met1 (mux2_1) runs to this limit
+TRY_BUDGET = 20000      # crossing choices per order, drawn or not, most of them failing at once because a
+                        # contact finds no room
 BAND_BUDGET, BAND_TRIES = 2000, 20     # search steps, and complete band placements tried, per widening
 CROSSING_SHIFTS = tuple(sorted({round(s * 0.03 * k, 2) for k in range(8) for s in (1, -1)}, key=lambda d: (abs(d), d)))   # crossing off a gate (um)
 PAD_REACH = 0.40    # farthest a poly contact sits from its gate
@@ -167,6 +172,7 @@ class Plan:
     bridges: dict = field(default_factory=lambda: {"n": {}, "p": {}})   # row -> {net: y of its met1 line along the row}
     verticals: dict = field(default_factory=dict)  # net -> x of the met1 joining its two row lines across the band
     nodes: dict = field(default_factory=dict)      # row -> the net at each column
+    work: dict = field(default_factory=dict, compare=False)    # what place() spent to find it (tries, drawn, widenings, grown)
 
     def apart(self, row):
         """Nets whose li in this row is a strip on each of its columns: laned or bridged on met1."""
@@ -363,11 +369,19 @@ def place(stage: Stage, order: Order, wn: float = 0.65, wp: float = 1.0, widths:
     # li inside the cell before met1 (handout step 5)
     fallback, since = None, 0
     spent, tries = 0, 0
+
+    def found(plan, grown=0):
+        """The plan, with what it took: crossing choices tried, layouts drawn, widenings looked at, and the
+        rounds of the targeted widening. The build puts the chosen order's in report.json, and
+        src/cell/build_times.py holds the limits above against them over every cell."""
+        plan.work = dict(tries=tries, drawn=spent, widenings=n + 1, grown=grown)
+        return plan
+
     for n, extra in enumerate(islice(widenings(len(inner)), MAX_WIDENINGS)):
         plan, _ = attempt(dict(zip(inner, extra)))
         if plan and not uses_met1(plan):
             place.spent = spent
-            return plan
+            return found(plan)
         if plan and fallback is None:
             fallback, since = plan, n
         if fallback and n - since >= li_tries:
@@ -380,7 +394,7 @@ def place(stage: Stage, order: Order, wn: float = 0.65, wp: float = 1.0, widths:
             break
     if fallback:
         place.spent = spent
-        return fallback
+        return found(fallback)
     # With many columns the cheapest-first search runs out before it reaches the one column that
     # needs widening. Then widen only the columns beside gates whose contact found no room, a step
     # at a time, placing the band by search.
@@ -388,10 +402,10 @@ def place(stage: Stage, order: Order, wn: float = 0.65, wp: float = 1.0, widths:
     # this targeted widening has limits of its own (MAX_GROWTH rounds, BAND_BUDGET steps each), so it runs
     # even when the budget above ran out: that is when it is needed, as in maj3_1. It costs much more than
     # the rest, so the build runs it only for the few orders that could still win (grow)
-    for _ in range(MAX_GROWTH if grow else 0):
+    for round_ in range(MAX_GROWTH if grow else 0):
         plan, crowded = search(extra)
         if plan:
-            return plan
+            return found(plan, grown=round_ + 1)
         grow = [i for i in inner if {order.gates[i - 1], order.gates[i]} & crowded]
         if not grow:
             break
@@ -412,9 +426,12 @@ class NoRoom(ValueError):
 
 
 def band_clear(a: midband.Item, b: midband.Item) -> float:
-    """Least distance between the centres of two band objects of different nets: li spacing
-    between their li, as place_pads and place keep it."""
+    """Least distance between the centres of two band objects: li spacing between the li of two
+    nets, as place_pads and place keep it. Two contacts of one net (it has two runs of gates) keep
+    the contact pitch, licon.2, as place_pads keeps it; a net's contact and its own crossing may touch."""
     half = {"pad": PAD_HALF, "crossing": STRIP_HALF}
+    if a.net == b.net:
+        return CUT_PITCH if a.kind == b.kind == "pad" else 0
     if a.kind == b.kind == "pad":   # and poly spacing between their contacts' poly
         return max(2 * PAD_HALF + LI_SPACE, CUT + 2 * POLY_CUT + POLY_SPACE)
     return half[a.kind] + LI_SPACE + half[b.kind]

@@ -1,0 +1,7 @@
+functions of four inputs A..D, constants left out: 65534
+given a network whose every stage has at most 3 transistors in series: 65534
+wrong or refused at switch level (all 16 input combinations): 0
+one stage: 158 functions, 2 to 12 transistors (median 8), at most 1 stages
+inverters around one stage: 1990 functions, 4 to 16 transistors (median 12), at most 3 stages
+Shannon split: 63386 functions, 10 to 58 transistors (median 30), at most 12 stages
+result: PASS

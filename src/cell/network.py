@@ -243,6 +243,130 @@ def split(inputs, output, table: int, max_series: int = MAX_SERIES) -> list[tupl
     return best[1]
 
 
+# Any function. When input inverters, one complex stage and an output inverter are not enough, split()
+# refuses. The function is then split on one of its inputs x (Shannon): Y = F1 when x is 1 and F0 when x
+# is 0. F0 and F1 no longer depend on x, so each is a smaller function, built first as a net of its own by
+# the same rule; then one network that split() can always build joins x and the two nets (a mux, an xor
+# when F1 = !F0, an and/or when a half is constant). Every stage keeps the limit of 3 transistors in series.
+
+def cofactors(t: int, k: int) -> tuple[int, int]:
+    """t with input k tied to 0 and to 1, as tables that ignore input k."""
+    return tuple(sum(1 << i for i in range(1 << N) if t >> (i & ~(1 << k) | b << k) & 1) for b in (0, 1))
+
+
+def transistors(stages) -> int:
+    """Two transistors for every gate signal a stage's expression names."""
+    return sum(2 * len(re.findall(r"[A-Za-z_]\w*", expr)) for _, _, expr in stages)
+
+
+def merged(*parts) -> list:
+    """Stage lists one after the other, a net made twice kept once (its first maker)."""
+    out, made = [], set()
+    for stages in parts:
+        for stage in stages:
+            if stage[1] not in made:
+                made.add(stage[1])
+                out.append(stage)
+    return out
+
+
+def decompose(inputs, output, table: int, max_series: int = MAX_SERIES) -> list[tuple[tuple[str, ...], str, str]]:
+    """Stages (inputs, output, expression), in signal order, for any function of the inputs: split()
+    where it can build the function, otherwise the cheapest Shannon split, by transistors and then
+    by stages. A sub-function's net is named by its truth table (s<table>), so a sub-function needed
+    twice is built once."""
+    n = len(inputs)
+    top = widen(table, n)
+    if top in (0, FULL):
+        raise NetworkError("a constant needs no cell")
+    net = lambda t: output if t == top else f"s{t:04x}"
+    narrow = lambda t: t & ((1 << (1 << n)) - 1)
+    key = lambda stages: (transistors(stages), len(stages))
+    memo = {}
+
+    def literal(t):
+        """(input name, inverted) when t is an input or its inverse."""
+        for k in range(n):
+            if t in (stage_var(k), FULL ^ stage_var(k)):
+                return inputs[k], t != stage_var(k)
+        return None
+
+    def direct(t):
+        """The cheapest stages that end in the stage driving net(t), with no inverter added after it."""
+        options = []
+        try:
+            options.append(split(inputs, net(t), narrow(t), max_series))
+        except NetworkError:
+            pass
+        for x in support(t):
+            halves = cofactors(t, x)
+            xor = halves[1] == FULL ^ halves[0]
+            choices = []        # per half: the ways to have it as a signal, (name, inverted, stages)
+            for h in halves[:1] if xor else halves:
+                if h in (0, FULL):
+                    choices.append([(None, h & 1, [])])
+                elif literal(h):
+                    choices.append([(*literal(h), [])])
+                else:           # its own net, or the net of its inverse with the inversion left to the join
+                    choices.append([(net(h), False, plan(h)), (net(FULL ^ h), True, plan(FULL ^ h))])
+            for picked in product(*choices):
+                names = [inputs[x]] + sorted({name for name, _, _ in picked if name})
+                g = 0
+                for i in range(1 << len(names)):
+                    value = [inv if name is None else (i >> names.index(name) & 1) ^ inv for name, inv, _ in picked]
+                    g |= ((i & 1) ^ value[0] if xor else value[i & 1]) << i
+                join = split(tuple(names), net(t), g, max_series)
+                options.append(merged(*(stages for _, _, stages in picked), join))
+        # one sub-function and some inputs: Y = J(S, inputs) where S is a half of Y, or a half of a half,
+        # and J is a network split() can build. (A ^ B) | (C & D) is J(S, C, D) with S = A ^ B.
+        subs = {q for x in support(t) for h in cofactors(t, x) for q in (h, *(c for y in support(h) for c in cofactors(h, y)))}
+        for sub in sorted(q for q in subs if q not in (0, FULL) and not literal(q) and len(support(q)) < len(support(t))):
+            for mask in range(1 << n):
+                kept = [k for k in range(n) if mask >> k & 1]
+                if len(kept) > N - 1:
+                    continue
+                # Y must be decided by S and the inputs kept
+                seen, g = {}, 0
+                for i in range(1 << n):
+                    j = (sub >> i & 1) | sum((i >> k & 1) << (m + 1) for m, k in enumerate(kept))
+                    if seen.setdefault(j, t >> i & 1) != t >> i & 1:
+                        break
+                else:
+                    for j in range(1 << (len(kept) + 1)):       # a combination that never occurs is set to 0
+                        g |= seen.get(j, 0) << j
+                    for name, stages, table in ((net(sub), plan(sub), g),
+                                                (net(FULL ^ sub), plan(FULL ^ sub), flip(g, len(kept) + 1))):
+                        try:
+                            join = split((name, *(inputs[k] for k in kept)), net(t), table, max_series)
+                        except NetworkError:
+                            continue
+                        options.append(merged(stages, join))
+        return min(options, key=key)
+
+    def plan(t):
+        """The cheapest stages that make net(t): directly, or as an inverter after net(!t)."""
+        if t not in memo:
+            memo[t] = None      # a function is never built from itself: the halves have fewer inputs
+            ways = [direct(t)]
+            if FULL ^ t != top or t == top:
+                inverse = direct(FULL ^ t)
+                ways.append(merged(inverse, [((net(FULL ^ t),), net(t), f"!{net(FULL ^ t)}")]))
+            memo[t] = min(ways, key=key)
+        return memo[t]
+
+    return plan(top)
+
+
+def flip(g: int, n: int) -> int:
+    """The table of g with its first input inverted."""
+    return sum((g >> (i ^ 1) & 1) << i for i in range(1 << n))
+
+
+def stage_var(k: int) -> int:
+    """The table of input k."""
+    return sum(1 << i for i in range(1 << N) if i >> k & 1)
+
+
 @dataclass(frozen=True)
 class Cell:
     stages: tuple[Stage, ...]   # in signal order
@@ -250,8 +374,17 @@ class Cell:
 
 
 def cell_variants(inputs, output, table: int, limit: int = 64) -> list[Cell]:
-    """The stages of split(), each in every series order, as cells."""
-    return cells_of(inputs, output, split(inputs, output, table), limit)
+    """The stages of split(), or of decompose() where split() refuses, each in every series order, as cells."""
+    return cells_of(inputs, output, stages_for(inputs, output, table), limit)
+
+
+def stages_for(inputs, output, table: int) -> list[tuple[tuple[str, ...], str, str]]:
+    """split() where it can build the function, so that a cell it built before is built the same; the
+    Shannon split of decompose() only for what it refuses."""
+    try:
+        return split(inputs, output, table)
+    except NetworkError:
+        return decompose(inputs, output, table)
 
 
 def text(tree) -> str:
@@ -438,6 +571,110 @@ def euler_orders(stage: Stage, max_breaks: int = MAX_BREAKS) -> list[Order]:
         if found:
             break
     return sorted(found, key=lambda order: (contacts(order), found[order]))
+
+
+def wiring(order: Order, open_nets=()) -> tuple[int, float]:
+    """(most wires side by side, total length in columns) of the wires an order needs along the row.
+
+    Every net that is not a rail or a node inside a series stack is one wire from the first to the last
+    place it appears: a gate, or a diffusion in either row. The layout has one li track between the rows
+    and a few met1 tracks for what does not fit on it (layout.place_pads), so the number of wires that
+    pass the same point is what decides whether an order of many stages can be drawn at all.
+
+    `open_nets`: nets of a row that is not complete (staged_orders) that stages still to come connect to.
+    Each must reach the end of the row at least, and is counted so."""
+    first, last = {}, {}
+
+    def see(net, x):
+        if net not in ("VGND", "VPWR") and not (net[0] in "np" and net[1:].isdigit()):
+            first.setdefault(net, x)
+            last[net] = x
+
+    for i in range(len(order.gates) + 1):       # positions in half columns: a diffusion, then its gate
+        see(order.n_nodes[i], 2 * i)
+        see(order.p_nodes[i], 2 * i)
+        if i < len(order.gates) and order.gates[i] != BREAK:
+            see(order.gates[i], 2 * i + 1)
+    for net in open_nets:
+        if net in first:
+            last[net] = 2 * len(order.gates) + 1
+    ends = sorted([(first[net], 1) for net in first if last[net] > first[net]]
+                  + [(last[net], -1) for net in first if last[net] > first[net]])     # an end before a start
+    most = now = 0
+    for _, step in ends:
+        now += step
+        most = max(most, now)
+    return most, sum(last[net] - first[net] for net in first) / 2
+
+
+def staged_orders(cell: "Cell", max_breaks: int = MAX_BREAKS, per_stage: int = 6, beam: int = 400,
+                  keep: int = 40) -> list[Order]:
+    """Orders of a cell of many stages, put together stage by stage.
+
+    euler_orders() lists every common path of the whole network. That is exact, and it is what one stage,
+    inverters around one stage and a Shannon split of up to three stages are ordered with (build.FLAT_STAGES),
+    but the number of paths grows too fast to list for five stages of several transistors each: the search
+    for (A ^ B) & C, 18 transistors in 5 stages, was stopped after six minutes. Here each stage is ordered
+    on its own (its `per_stage` orders of fewest contacts, each also read right to left), and the stages
+    are set side by side in any sequence. Two neighbours share their diffusion where both rows end and
+    start on the same nets (VGND below and VPWR above, for most stages); otherwise there is a diffusion
+    break between them, and joined() keeps the row whose net does not change.
+
+    Which sequence can be drawn is decided by the wires between the stages, not by the breaks: of 600
+    orders of (A ^ B) & C taken by fewest breaks none could be drawn, and of the 60 with the fewest wires
+    side by side 24 could. So the sequences are ranked by wiring() first (fewest wires side by side,
+    then the shortest wires), then fewest breaks and fewest contacts. They are grown one stage at a time and only
+    the `beam` best partial rows are kept, so the result is a selection and not every order: the best
+    `keep` with at most `max_breaks` breaks. In a partial row a net that a stage still to come connects to
+    is counted up to the end of the row: without that, the cheapest start is always two stages that share
+    no net, and every row grown from it has long wires. Empty when a stage has no order of its own, or every sequence
+    needs more breaks."""
+    def reverse(o: Order) -> Order:
+        return Order(o.gates[::-1], o.n_nodes[::-1], o.p_nodes[::-1], o.n_fets[::-1], o.p_fets[::-1])
+
+    def join(a: Order | None, b: Order) -> Order:
+        if a is None:
+            return b
+        if a.n_nodes[-1] == b.n_nodes[0] and a.p_nodes[-1] == b.p_nodes[0]:      # shared diffusion, no break
+            return Order(a.gates + b.gates, a.n_nodes + b.n_nodes[1:], a.p_nodes + b.p_nodes[1:],
+                         a.n_fets + b.n_fets, a.p_fets + b.p_fets)
+        return Order(a.gates + (BREAK,) + b.gates, a.n_nodes + b.n_nodes, a.p_nodes + b.p_nodes,
+                     a.n_fets + (None,) + b.n_fets, a.p_fets + (None,) + b.p_fets)
+
+    choices = []
+    for stage in cell.stages:
+        own = euler_orders(stage, max_breaks)[:per_stage]
+        if not own:
+            return []
+        choices.append(list(dict.fromkeys(own + [reverse(o) for o in own])))
+    nets = [set(stage.inputs) | {stage.output} for stage in cell.stages]
+
+    def waiting(used: int) -> set:
+        """Nets of the stages in the row that a stage not yet in it connects to."""
+        inside = set().union(*(nets[k] for k in range(len(nets)) if used >> k & 1))
+        outside = set().union(*(nets[k] for k in range(len(nets)) if not used >> k & 1))
+        return inside & outside
+
+    rows = [(0, None)]          # (stages used, as a bit mask; the row so far)
+    for _ in cell.stages:
+        grown = {}
+        for used, row in rows:
+            for k, orders in enumerate(choices):
+                if not used >> k & 1:
+                    for o in orders:
+                        new = join(row, o)
+                        if new.gates.count(BREAK) <= max_breaks:
+                            grown.setdefault((used | 1 << k, new), len(grown))
+        still = {used: waiting(used) for used in {used for used, _ in grown}}
+        cost = {r: staged_cost(r[1], still[r[0]]) for r in grown}
+        rows = sorted(grown, key=lambda r: (cost[r], grown[r]))[:beam]
+    return [row for _, row in rows][:keep]
+
+
+def staged_cost(order: Order, open_nets=()) -> tuple:
+    """What staged_orders ranks by: wires side by side, wire length, breaks, contacts; smallest first."""
+    most, length = wiring(order, open_nets)
+    return most, length, order.gates.count(BREAK), contacts(order)
 
 
 def stack_depths(stage: Stage) -> dict[int, int]:
