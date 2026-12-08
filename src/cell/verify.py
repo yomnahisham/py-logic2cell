@@ -81,10 +81,22 @@ def lvs(folder: Path, layout_net: str, layout_cell: str, schematic: str, schemat
     report = folder / f"{layout_net}_vs_{Path(schematic).stem}.log"
     run("netgen", ["-batch", "lvs", f"{layout_net}.spice {layout_cell}", f"{schematic} {schematic_cell}",
                    str(LVS_SETUP), str(report)], folder, folder / f"{layout_net}_netgen.log")
-    text = report.read_text().lower()
-    # netgen still says "match" when an open leaves a port touching nothing (it pairs the cut-off internal node with the schematic's port), so a disconnected node is a failure too
-    return ("circuits match uniquely." in text and "do not match" not in text and "property errors" not in text
-            and "disconnected node" not in text)
+    return lvs_verdict(report.read_text())
+
+
+def lvs_verdict(report: str) -> bool:
+    """Whether a Netgen report shows the same circuit with the same pins.
+
+    netgen still says "match" when an open leaves a port touching nothing (it pairs the cut-off internal
+    node with the schematic's port), so a disconnected node is a failure too. It also says "match", and
+    "Cell pin lists are equivalent", when the devices are the same but two pins are attached to each
+    other's transistors: only the pin table shows that, as **Mismatch** on the two rows. A cell with two
+    inputs exchanged is a different cell, so that is a failure."""
+    text = report.lower()
+    return ("circuits match uniquely." in text and "cell pin lists are equivalent" in text
+            and "do not match" not in text and "property errors" not in text
+            and "disconnected node" not in text and "**mismatch**" not in text
+            and "failed pin matching" not in text)
 
 
 def collapse_rc(folder: Path, name: str) -> tuple[int, int]:
