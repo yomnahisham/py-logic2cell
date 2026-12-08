@@ -53,7 +53,7 @@ Option 2: map the designs onto the usable and reduced HD libraries (Table 1) →
 | `python -m src.hd.liberty_writer [--limit N]`      | ranked candidates and HD Liberty data     | `libs/new_cells.lib`, `build/libs/hd_reduced_ext.lib`                                   |
 | `python -m src.hd.classes`                         | HD Liberty                                | `results/hd/hd_classes.csv`                                                             |
 | `python -m src.hd.table4`                          | HD Liberty                                | `results/table4.txt`                                                                    |
-| `python -m src.map_library.table5`                | designs and reduced/extended Liberty      | `results/table5.csv`, `build/equiv/*.log`                                               |
+| `python -m src.map_library.table5`                | designs and reduced/extended Liberty      | `results/table5.csv`, `results/table5_cec.txt`, `build/equiv/*.log`, `build/equiv/*.cec.log` |
 | `scripts/run_checks.sh`                            |                                           | frame, layer and front-end check logs in `results/`                                     |
 | `make table5` | the six installed reference cells, HD TT Liberty | every row of Table 5 except the design level, in `results/` (~6 min) |
 | `python -m src.cell.char_validate [--image dd2-ngspice-stock --tag _stock] [--full-ramp]` | installed HD cells | `results/char_validation<tag>.txt`, `_entries.csv`, `_caps.csv` |
@@ -106,7 +106,7 @@ Option 2: map the designs onto the usable and reduced HD libraries (Table 1) →
 - `results/hd/candidates.csv`, `results/hd/ranked.json`: Table 3 classification, buildability, estimated area, and cross-design candidate ranking.
 - `requests/candidates/`: the top-ranked candidate requests; `libs/new_cells.lib` contains the corresponding Liberty groups and `build/libs/hd_reduced_ext.lib` combines them with the reduced HD library.
 - `results/table4.txt`: Table 4 reproduced (24 / 20 / 38 / 3822, 9 one-stage, 6 + 2 read-once), except one row: we find 6 new single-stage functions within 3 in series and 12 transistors, the handout says 5. All 6 are listed.
-- `results/table5.csv`: baseline reduced-library area, extended-library area, area reduction, generated-cell instances, and Yosys CEC equivalence for each design and mapping script.
+- `results/table5.csv`: baseline reduced-library area, extended-library area, area reduction, generated-cell instances, and equivalence for each design and mapping script. Equivalence is ABC's `cec` on two networks, the design before mapping and the mapped netlist, with the registers cut and matched by cell name (`src/map_library/equiv.py`); `results/table5_cec.txt` and `results/table5_real_cec.txt` hold the verdict line of each of the 24 runs.
 - `results/table5_best_real.txt`, `results/hd/real_cells.csv`: Table 5 with Option 1's real cells: all six final-set cells delivered and accepted; 86245.216 -> 85971.2032 um2 (+0.32%) over the required designs, best of both, cec passing on every design. The curve and the 30% experiment with real areas: `results/hd/curve_real.*`, `results/hd/sensitivity_30_real.*`.
 - `results/hd/ppa.txt`: power, performance and area of every required design before and after the final set (OpenSTA): area -0.32%, power -0.18%, worst delay +0.4 to +2.4% on four designs.
 - `results/power_validation.txt`: the characterizer's power against the shipped HD Liberty (0.79% on inv_1, 15-19% on multi-input cells, leakage 2-4x low).
@@ -127,7 +127,7 @@ Option 2: map the designs onto the usable and reduced HD libraries (Table 1) →
 | simulation                 | one pull-up deleted from the extracted netlist                                                                                          |
 | frame check                | plan with the n-well moved up 0.1 µm                                                                                                    |
 | Table 1, AIG sizes         | compared with the handout's numbers                                                                                                     |
-| Table 5 CEC | tampered mapped netlist must be rejected (`tests/m2/test_table5.py`) |
+| Table 5 CEC | a mapped netlist with one kind of cell swapped or deleted must be rejected by ABC itself, with no mocked tool output (`tests/m2/test_table5.py`) |
 | cut enumerator             | corrupted truth table, merge ignoring inverted edges, dominated cuts kept                                                               |
 | cut and Liberty writers    | corrupted cut output, missing request fields, unclosed Liberty cell; Yosys 0.33 import and mapping smoke tests                          |
 | redundancy checker         | every HD cell must come out Exists; Table 4 counts                                                                                      |
