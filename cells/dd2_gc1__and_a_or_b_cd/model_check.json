@@ -15,27 +15,42 @@
       "equivalent": true,
       "our_cell_instances": 1,
       "cells": 1,
-      "area_um2": 7.5072
+      "area_um2": 7.5072,
+      "cells_used": {
+        "dd2_gc1__and_a_or_b_cd": 1
+      }
     },
     "free_B": {
       "equivalent": true,
       "our_cell_instances": 1,
       "cells": 1,
-      "area_um2": 7.5072
+      "area_um2": 7.5072,
+      "cells_used": {
+        "dd2_gc1__and_a_or_b_cd": 1
+      }
     },
     "forced_A": {
       "equivalent": true,
       "our_cell_instances": 1,
       "cells": 1,
-      "area_um2": 7.5072
+      "area_um2": 7.5072,
+      "cells_used": {
+        "dd2_gc1__and_a_or_b_cd": 1
+      }
     },
     "forced_B": {
       "equivalent": true,
       "our_cell_instances": 1,
       "cells": 1,
-      "area_um2": 7.5072
+      "area_um2": 7.5072,
+      "cells_used": {
+        "dd2_gc1__and_a_or_b_cd": 1
+      }
     },
     "chosen_freely": true,
-    "pass": true
+    "pass": true,
+    "forced_pass": true,
+    "result": "pass",
+    "our_area_um2": 7.5072
   }
 }
