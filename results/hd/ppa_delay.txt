@@ -1,0 +1,16 @@
+Change in worst delay with the final set, against what the mapping script alone changes. Both scripts map for area with no delay target that binds,
+so the worst delay is whatever the chosen cells give. A library change smaller than the change from script A to script B on the reduced library
+cannot be told from the mapper's own variation; a change with none of our cells on the worst path is a different mapping, not the cells' timing.
+Surroundings (src/hd/sta.py): driving cell sky130_fd_sc_hd__inv_1, output load 33.44 fF, transition 0.1 ns.
+An input read by many cells is slow behind that one driving cell (the scripts add no buffers); where the worst path starts at an input, the register-to-register delay is the design's own.
+
+design     reduced ns   real ns  library  scripts A/B  starts at      register to register ns  ours on the real worst path  verdict
+cpu8           4.5938    4.6156    +0.5%         0.2%  register      4.5938 -> 4.6156 (+0.5%)  none of 23 cells             beyond the scripts' change
+dsp8           5.2332    5.3568    +2.4%         7.6%  register      5.2332 -> 5.3568 (+2.4%)  1 of 41 cells, 0.0787 ns     within the scripts' change
+arlet6502      7.1756    7.1360    -0.6%        20.5%  register      7.1756 -> 7.1360 (-0.6%)  none of 43 cells             within the scripts' change
+uart_apb       6.8334    6.9503    +1.7%         1.2%  register      6.8334 -> 6.9503 (+1.7%)  1 of 6 cells, 0.2326 ns      beyond the scripts' change
+risc8         13.5218   12.8036    -5.3%        32.3%  register    13.5218 -> 12.8036 (-5.3%)  none of 25 cells             within the scripts' change
+fir10          6.6662    6.5762    -1.4%         3.3%  input         6.4267 -> 6.4251 (-0.0%)  none of 5 cells              within the scripts' change
+
+designs whose change is within the scripts' change: 4 of 6
+designs with a cell of ours on the worst path of the real library: 2 of 6

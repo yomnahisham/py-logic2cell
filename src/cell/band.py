@@ -2,7 +2,8 @@
 
 The middle band (the npc band between the rows) is a line. Each net puts objects on it: a crossing,
 where its li passes between the rows, and a poly contact (pad) for each run of its gates. Objects of
-different nets must keep a minimum distance, and pads must also keep clear of other nets' gates.
+different nets must keep a minimum distance, two pads of one net (two runs of its gates) must keep
+the distance the caller gives for them, and pads must also keep clear of other nets' gates.
 layout.place_pads places pads greedily, left to right, and never revisits a choice; this module tries
 the other choices when a later object finds no room. It knows no design rules: the distances come in
 from layout.py.
@@ -34,7 +35,8 @@ class Stats:
 
 def solutions(items: list[Item], clear, grid: float, li_space: float, li_only: bool, budget: int, stats: Stats):
     """Yield {item index: x}, every object placed, best choices first. clear(a, b) is the least
-    distance between the centres of objects of two different nets. With li_only, each net's stretch
+    distance between the centres of two objects, 0 where they may touch (objects of one net, except
+    its pads, which the caller keeps a contact pitch apart). With li_only, each net's stretch
     of the band (from its leftmost to its rightmost object) also keeps li_space from every other
     net's, so it can be joined on li. Stops after `budget` search steps."""
     order = sorted(range(len(items)), key=lambda i: (items[i].kind != "crossing", window(items[i])[0]))
@@ -43,8 +45,7 @@ def solutions(items: list[Item], clear, grid: float, li_space: float, li_only: b
     def free(i):
         """x values item i may take now, best first."""
         item = items[i]
-        keep = [(placed[j] - clear(item, items[j]), placed[j] + clear(item, items[j]))
-                for j in placed if items[j].net != item.net]
+        keep = [(placed[j] - d, placed[j] + d) for j in placed for d in [clear(item, items[j])] if d > 0]
         if item.kind == "crossing":
             return [x for x in item.candidates if all(not (a + 1e-9 < x < b - 1e-9) for a, b in keep)]
         keep += [(x - d, x + d) for x, d in item.blocked]

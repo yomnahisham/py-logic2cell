@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from src.cell.model_check import model_check
+from src.cell.model_check import model_check, verdict
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUEST = ROOT / "requests/hd/nand2_1.json"
@@ -19,6 +19,7 @@ def test_model_and_round_trip_pass():
     r = model_check(REQUEST)
     assert r["model"] == "pass"
     assert r["round_trip"]["pass"], r["round_trip"]
+    assert r["round_trip"]["result"] == "pass" and r["round_trip"]["chosen_freely"]
 
 
 def test_broken_verilog_one_wrong_row(tmp_path):
@@ -45,3 +46,24 @@ def test_broken_liberty_fails_round_trip():
     r = model_check(REQUEST, lib=lib)
     assert [r["round_trip"][k]["our_cell_instances"] for k in ("free_A", "free_B", "forced_A", "forced_B")] == [0, 0, 0, 0]
     assert r["round_trip"]["pass"] is False
+    assert r["round_trip"]["forced_pass"] is False and r["round_trip"]["result"] == "fail"
+
+
+def one(ours: int, cells: int, area: float, equivalent: bool = True, used: dict | None = None) -> dict:
+    return dict(equivalent=equivalent, our_cell_instances=ours, cells=cells, area_um2=area, cells_used=used or {})
+
+
+def test_forced_only_is_not_a_pass():
+    """ABC never picks the cell from the full library, but maps onto it when given nothing else:
+    that is reported as "forced only", with what ABC used instead, and the round trip is not a pass."""
+    hd = {"sky130_fd_sc_hd__xor2_1": 1}
+    r = verdict({"free_A": one(0, 2, 8.76), "free_B": one(0, 1, 8.76, used=hd),
+                 "forced_A": one(1, 1, 11.26), "forced_B": one(1, 1, 11.26)}, 11.26)
+    assert (r["pass"], r["forced_pass"], r["result"]) == (False, True, "forced only")
+    assert r["instead_of"] == {"cells": hd, "area_um2": 8.76}
+
+
+def test_round_trip_needs_equivalence_on_both_scripts():
+    r = verdict({"free_A": one(1, 1, 5.0), "free_B": one(1, 1, 5.0, equivalent=False),
+                 "forced_A": one(1, 1, 5.0), "forced_B": one(1, 1, 5.0)}, 5.0)
+    assert (r["pass"], r["forced_pass"], r["result"]) == (False, False, "fail")
