@@ -8,7 +8,7 @@ with Option 1's own request reader (src.common.request) before it is written, so
 and truth table agree.
 
     python -m src.hd.request_writer [--limit 10 | --names <cell> ... | --final-set [<path>]]
-        -> requests/candidates/<name>.json
+        -> requests/candidates/<name>.json   (other requests there are removed, except those of delivered cells)
 
 The final set file is written by the greedy selection: {"cells": [<cell name>, ...]}, in the
 order the cells were chosen.
@@ -91,7 +91,10 @@ def main(argv: list[str]):
     chosen = selected(args.limit, names, args.ranked) if args.limit or names else candidates(args.ranked)
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.json"):
-        old.unlink()
+        # a request whose cell was delivered stays: cells/<name>/ is committed, and without its request
+        # the cell can be neither rebuilt nor checked again
+        if not (ROOT / "cells" / old.stem / "response.json").exists():
+            old.unlink()
     for c in chosen:
         (OUT / f"{c['name']}.json").write_text(json.dumps(request(c), indent=2) + "\n")
         print(f"{c['rank']:3} {c['name']}: {'' if c.get('buildable', True) else '(not buildable) '}"

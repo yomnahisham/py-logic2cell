@@ -1,0 +1,13 @@
+Yosys (mapping, AIGs, equivalence)  dd2-yosys                   Yosys 0.33 (git sha1 2584903a060)
+ABC                                 dd2-yosys                   UC Berkeley, ABC 1.01 (compiled Apr  1 2024 04:53:45)
+Magic                               dd2-layout-tools-p1:review  8.3.684.684
+Netgen                              dd2-layout-tools-p1:review  Netgen 1.5.132
+ngspice                             dd2-layout-tools-p1:review  ngspice-47 : Circuit level simulation program
+OpenSTA                             dd2-opensta                 3.1.0
+Icarus Verilog                      host                        Icarus Verilog version 13.0 (stable) (v13_0)
+Yosys (Tutorial 4's SPM flow only)  host                        Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)
+Python                              host                        3.14.7
+gdsfactory                          host, Python                9.51.0
+klayout                             host, Python                0.30.12
+numpy                               host, Python                2.5.5
+pytest                              host, Python                8.4.2
