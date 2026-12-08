@@ -1,0 +1,501 @@
+build or_xor_and_1.json, style handout, git:0694ca8-dirty, 2026-12-08 19:16 UTC
+
+== 1. request
+name dd2_gc1__or_xor_and_1, id ANY-or_xor_and_1, inputs A, B, C, D, output Y, truth table 0xf666, sizing hd
+
+== 2. network
+split into stages (4 series orders, ordered stage by stage)
+variant 0: A_b = f(A), 2 fets | B_b = f(B), 2 fets | s6666 = f(A, A_b, B, B_b), 8 fets | Y_b = f(s6666, C, D), 6 fets | Y = f(Y_b), 2 fets
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate B: B_b - VGND
+    pMOS gate B: B_b - VPWR
+    nMOS gate A: s6666 - n1
+    nMOS gate B: n1 - VGND
+    nMOS gate A_b: s6666 - n2
+    nMOS gate B_b: n2 - VGND
+    pMOS gate A: s6666 - p1
+    pMOS gate B: s6666 - p1
+    pMOS gate A_b: p1 - VPWR
+    pMOS gate B_b: p1 - VPWR
+    nMOS gate s6666: Y_b - VGND
+    nMOS gate C: Y_b - n3
+    nMOS gate D: n3 - VGND
+    pMOS gate s6666: Y_b - p2
+    pMOS gate C: p2 - VPWR
+    pMOS gate D: p2 - VPWR
+    nMOS gate Y_b: Y - VGND
+    pMOS gate Y_b: Y - VPWR
+variant 1: A_b = f(A), 2 fets | B_b = f(B), 2 fets | s6666 = f(A, A_b, B, B_b), 8 fets | Y_b = f(s6666, C, D), 6 fets | Y = f(Y_b), 2 fets
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate B: B_b - VGND
+    pMOS gate B: B_b - VPWR
+    nMOS gate A: s6666 - n1
+    nMOS gate B: n1 - VGND
+    nMOS gate A_b: s6666 - n2
+    nMOS gate B_b: n2 - VGND
+    pMOS gate A: s6666 - p1
+    pMOS gate B: s6666 - p1
+    pMOS gate A_b: p1 - VPWR
+    pMOS gate B_b: p1 - VPWR
+    nMOS gate s6666: Y_b - VGND
+    nMOS gate C: Y_b - n3
+    nMOS gate D: n3 - VGND
+    pMOS gate C: Y_b - p2
+    pMOS gate D: Y_b - p2
+    pMOS gate s6666: p2 - VPWR
+    nMOS gate Y_b: Y - VGND
+    pMOS gate Y_b: Y - VPWR
+variant 2: A_b = f(A), 2 fets | B_b = f(B), 2 fets | s6666 = f(A, A_b, B, B_b), 8 fets | Y_b = f(s6666, C, D), 6 fets | Y = f(Y_b), 2 fets
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate B: B_b - VGND
+    pMOS gate B: B_b - VPWR
+    nMOS gate A: s6666 - n1
+    nMOS gate B: n1 - VGND
+    nMOS gate A_b: s6666 - n2
+    nMOS gate B_b: n2 - VGND
+    pMOS gate A: s6666 - p1
+    pMOS gate B: s6666 - p1
+    pMOS gate A_b: p1 - VPWR
+    pMOS gate B_b: p1 - VPWR
+    nMOS gate s6666: Y_b - VGND
+    nMOS gate D: Y_b - n3
+    nMOS gate C: n3 - VGND
+    pMOS gate s6666: Y_b - p2
+    pMOS gate C: p2 - VPWR
+    pMOS gate D: p2 - VPWR
+    nMOS gate Y_b: Y - VGND
+    pMOS gate Y_b: Y - VPWR
+variant 3: A_b = f(A), 2 fets | B_b = f(B), 2 fets | s6666 = f(A, A_b, B, B_b), 8 fets | Y_b = f(s6666, C, D), 6 fets | Y = f(Y_b), 2 fets
+    nMOS gate A: A_b - VGND
+    pMOS gate A: A_b - VPWR
+    nMOS gate B: B_b - VGND
+    pMOS gate B: B_b - VPWR
+    nMOS gate A: s6666 - n1
+    nMOS gate B: n1 - VGND
+    nMOS gate A_b: s6666 - n2
+    nMOS gate B_b: n2 - VGND
+    pMOS gate A: s6666 - p1
+    pMOS gate B: s6666 - p1
+    pMOS gate A_b: p1 - VPWR
+    pMOS gate B_b: p1 - VPWR
+    nMOS gate s6666: Y_b - VGND
+    nMOS gate D: Y_b - n3
+    nMOS gate C: n3 - VGND
+    pMOS gate C: Y_b - p2
+    pMOS gate D: Y_b - p2
+    pMOS gate s6666: p2 - VPWR
+    nMOS gate Y_b: Y - VGND
+    pMOS gate Y_b: Y - VPWR
+
+== 3. switch-level check
+variant 0: every input combination gives the truth table
+variant 1: every input combination gives the truth table
+variant 2: every input combination gives the truth table
+variant 3: every input combination gives the truth table
+widths: NMOS 0.65 um, PMOS 1.0 um
+
+== 4. orders and placement (the 100 with the fewest wires along the row per variant, stage by stage)
+variant 0 gates A | A A_b B_b B | B Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B Y_b | s6666 C D | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B Y_b | s6666 C D | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A Y_b | s6666 C D | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A Y_b | s6666 C D | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | D C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | D C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | A | A A_b B_b B | B | n VGND Y VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | B | B B_b A_b A | A | n VGND Y VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | D C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | D C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C D s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C D s6666 | B | B B_b A_b A | A | n VGND Y Y_b n3 VGND Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C D s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | C D s6666 | B | B B_b A_b A | A | n Y VGND Y_b n3 VGND Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | B_b A_b A B | B Y_b | s6666 C D | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: no room for the B_b contact
+variant 0 gates D C s6666 | Y_b B | B A A_b B_b | A | n VGND n3 Y_b VGND Y VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p p2 VPWR p2 Y_b Y VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the s6666 contact
+variant 0 gates A | A A_b B_b B | B Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y Y_b VGND n3 Y_b | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y Y_b VGND n3 Y_b | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates C D s6666 | Y_b A | A A_b B_b B | B | n Y_b n3 VGND Y_b Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates C D s6666 | Y_b B | B B_b A_b A | A | n Y_b n3 VGND Y_b Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | D C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | D C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b p2 VPWR p2 A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b p2 VPWR p2 B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 VPWR p2 Y_b A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 VPWR p2 Y_b B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | s6666 C D | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates Y_b | D C s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b Y VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates D C s6666 | Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b Y VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | D C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | D C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | D C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | D C s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | D C s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | D C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | D C s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | D C s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates A | A A_b B_b B | B | Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 0 gates B | B B_b A_b A | A | Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | Y_b s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | Y_b s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B A A_b B_b | A | n Y VGND VGND n3 Y_b VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the D contact
+variant 1 gates A | B_b A_b A B | B s6666 C D | Y_b | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: no room for the B_b contact
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B A A_b B_b | A | n VGND Y VGND n3 Y_b VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the Y_b contact
+variant 1 gates Y_b s6666 C D | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b s6666 C D | B | B B_b A_b A | A | n Y VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | B_b A_b A B | B s6666 C D | Y_b | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: no room for the B_b contact
+variant 1 gates A | A A_b B_b B | B | D C s6666 Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | D C s6666 Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates Y_b | D C s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates D C s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | Y_b s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | Y_b s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | Y_b s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | Y_b s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | Y_b s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates B | B B_b A_b A | A | Y_b s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | Y_b s6666 C D | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 1 gates A | A A_b B_b B | B | Y_b s6666 C D | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B Y_b | s6666 D C | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B Y_b | s6666 D C | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A Y_b | s6666 D C | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A Y_b | s6666 D C | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | C D s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | C D s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | A | A A_b B_b B | B | n VGND Y VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | B | B B_b A_b A | A | n VGND Y VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | C D s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | C D s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | D C s6666 | A | A A_b B_b B | B | n VGND Y Y_b n3 VGND Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | D C s6666 | B | B B_b A_b A | A | n VGND Y Y_b n3 VGND Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | D C s6666 | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | D C s6666 | B | B B_b A_b A | A | n Y VGND Y_b n3 VGND Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 C D | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b VGND n3 Y_b Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 C D | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b VGND n3 Y_b Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | B_b A_b A B | B Y_b | s6666 D C | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: no room for the B_b contact
+variant 2 gates C D s6666 | Y_b B | B A A_b B_b | A | n VGND n3 Y_b VGND Y VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p p2 VPWR p2 Y_b Y VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the s6666 contact
+variant 2 gates A | A A_b B_b B | B Y_b | s6666 C D | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y Y_b VGND n3 Y_b | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A Y_b | s6666 C D | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y Y_b VGND n3 Y_b | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates D C s6666 | Y_b A | A A_b B_b B | B | n Y_b n3 VGND Y_b Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates D C s6666 | Y_b B | B B_b A_b A | A | n Y_b n3 VGND Y_b Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | C D s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | C D s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR Y_b p2 VPWR p2 A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR Y_b p2 VPWR p2 B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 VPWR p2 Y_b A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 VPWR p2 Y_b B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | A | A A_b B_b B | B | n Y VGND VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y Y_b p2 VPWR p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | s6666 D C | B | B B_b A_b A | A | n Y VGND VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y Y_b p2 VPWR p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates Y_b | C D s6666 | B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 VPWR p2 Y_b VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 VPWR p2 Y_b Y VPWR VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates C D s6666 | Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 VPWR p2 Y_b Y VPWR VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | C D s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | C D s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | C D s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | C D s6666 | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | C D s6666 | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | C D s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | C D s6666 | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR Y_b p2 VPWR p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | C D s6666 | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 VPWR p2 Y_b VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates A | A A_b B_b B | B | Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 2 gates B | B B_b A_b A | A | Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR VPWR Y Y_b p2 VPWR p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B | Y_b s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A | Y_b s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B A A_b B_b | A | n Y VGND VGND n3 Y_b VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the C contact
+variant 3 gates A | B_b A_b A B | B s6666 D C | Y_b | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: no room for the B_b contact
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n Y VGND VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p VPWR Y p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n Y VGND VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p VPWR Y p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND VGND Y | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND VGND Y | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 Y VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B A A_b B_b | A | n VGND Y VGND n3 Y_b VGND B_b VGND n1 s6666 n2 VGND A_b VGND | p VPWR Y p2 Y_b p2 VPWR B_b p1 s6666 p1 VPWR p1 A_b VPWR: cannot draw: no room for the Y_b contact
+variant 3 gates Y_b s6666 D C | A | A A_b B_b B | B | n Y VGND Y_b n3 VGND VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b s6666 D C | B | B B_b A_b A | A | n Y VGND Y_b n3 VGND VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | B_b A_b A B | B s6666 D C | Y_b | n VGND A_b VGND n2 s6666 n1 VGND B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b p1 VPWR p1 s6666 p1 B_b VPWR p2 Y_b p2 Y VPWR: cannot draw: no room for the B_b contact
+variant 3 gates A | A A_b B_b B | B | C D s6666 Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND VGND n3 Y_b VGND Y | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A | C D s6666 Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND VGND n3 Y_b VGND Y | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B Y_b | s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A Y_b | s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 A | A A_b B_b B | B | n VGND Y VGND n3 Y_b VGND A_b n1 s6666 n2 VGND n1 VGND B_b | p Y VPWR p2 Y_b p2 VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates Y_b | C D s6666 B | B B_b A_b A | A | n VGND Y VGND n3 Y_b VGND B_b n1 VGND n2 s6666 n1 VGND A_b | p Y VPWR p2 Y_b p2 VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B s6666 D C | Y_b | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y_b n3 VGND Y VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n B_b VGND n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A s6666 D C | Y_b | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y_b n3 VGND Y VGND | p B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR p2 Y_b p2 VPWR Y: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y A_b VGND n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y B_b VGND n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 Y_b | B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y B_b VPWR s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 | Y_b A | A A_b B_b B | B | n VGND n3 Y_b VGND Y VGND A_b n1 s6666 n2 VGND n1 B_b VGND | p p2 Y_b p2 VPWR Y VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates C D s6666 | Y_b B | B B_b A_b A | A | n VGND n3 Y_b VGND Y VGND B_b n1 VGND n2 s6666 n1 A_b VGND | p p2 Y_b p2 VPWR Y VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B | Y_b s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B | Y_b s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B | Y_b s6666 D C | n VGND A_b n1 s6666 n2 VGND n1 VGND B_b Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 VPWR B_b Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A | Y_b s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 A_b VGND Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A | Y_b s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 A_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates B | B B_b A_b A | A | Y_b s6666 D C | n VGND B_b n1 VGND n2 s6666 n1 VGND A_b Y VGND Y_b n3 VGND | p VPWR B_b s6666 p1 VPWR p1 s6666 VPWR A_b Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B | Y_b s6666 D C | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p A_b VPWR s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+variant 3 gates A | A A_b B_b B | B | Y_b s6666 D C | n A_b VGND n1 s6666 n2 VGND n1 B_b VGND Y VGND Y_b n3 VGND | p VPWR A_b s6666 p1 VPWR p1 s6666 B_b VPWR Y VPWR p2 Y_b p2: cannot draw: cannot route s6666 between the rows on li
+refused: a network of 5 stages, and none of the 400 orders tried can be drawn in one row: A | A A_b B_b B | B Y_b | s6666 C D: cannot route s6666 between the rows on li; B | B B_b A_b A | A Y_b | s6666 C D: cannot route s6666 between the rows on li

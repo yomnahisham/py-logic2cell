@@ -1,0 +1,209 @@
+class_table,status,stages,transistors,width_sites,met1,seconds,reason
+0x0001,placed,3,12,8,True,144,
+0x0006,placed,4,18,15,True,27,
+0x0007,placed,1,8,6,False,15,
+0x0016,not tried,7,30,,,0,network of 30 transistors: the sweep places at most 22
+0x0017,placed,1,12,7,True,194,
+0x0018,not tried,6,24,,,0,network of 24 transistors: the sweep places at most 22
+0x0019,fail,4,20,,,7,"a network of 4 stages, and none of the 400 orders tried can be drawn in one row: B | B B_b A_b A | A | s6666 D A C: cannot route s6666 between the rows on li; C A D s6666 | A | A A_b B_b B | B: cannot route s6666 between the rows on li"
+0x001B,placed,3,14,10,True,271,
+0x001E,placed,5,20,22,True,643,
+0x001F,placed,1,8,6,False,9,
+0x003D,placed,4,18,15,True,1092,
+0x0069,not tried,7,28,,,0,network of 28 transistors: the sweep places at most 22
+0x006B,not tried,7,30,,,0,network of 30 transistors: the sweep places at most 22
+0x006F,placed,4,18,15,True,177,
+0x007E,not tried,6,24,,,0,network of 24 transistors: the sweep places at most 22
+0x007F,placed,1,8,6,False,11,
+0x0116,not tried,10,44,,,0,network of 44 transistors: the sweep places at most 22
+0x0117,not tried,5,28,,,0,network of 28 transistors: the sweep places at most 22
+0x0118,not tried,9,36,,,0,network of 36 transistors: the sweep places at most 22
+0x0119,not tried,4,24,,,0,network of 24 transistors: the sweep places at most 22
+0x011A,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x011B,fail,3,18,,,1800,no layout within 1800 s
+0x011E,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x011F,placed,1,12,7,True,85,
+0x012C,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x012D,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x012F,placed,4,18,14,True,1605,
+0x013C,not tried,7,30,,,0,network of 30 transistors: the sweep places at most 22
+0x013D,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x013E,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x013F,placed,1,12,12,True,90,
+0x0168,not tried,10,44,,,0,network of 44 transistors: the sweep places at most 22
+0x0169,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x016A,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x016B,not tried,7,34,,,0,network of 34 transistors: the sweep places at most 22
+0x016E,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x016F,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x017E,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x017F,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x0180,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x0181,not tried,6,24,,,0,network of 24 transistors: the sweep places at most 22
+0x0182,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x0183,fail,5,22,,,430,"a network of 5 stages, and none of the 400 orders tried can be drawn in one row: B | B B_b C s5f5f | C A | s8383 | s8383_b A D: cannot route s8383 between the rows on li; D A s8383_b | s8383 | A C | s5f5f C B_b B | B: cannot route s8383 between the rows on li"
+0x0186,not tried,9,42,,,0,network of 42 transistors: the sweep places at most 22
+0x0187,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x0189,placed,4,18,13,True,565,
+0x018B,placed,3,16,12,True,200,
+0x018F,placed,3,16,12,True,475,
+0x0196,not tried,10,42,,,0,network of 42 transistors: the sweep places at most 22
+0x0197,not tried,8,38,,,0,network of 38 transistors: the sweep places at most 22
+0x0198,not tried,8,32,,,0,network of 32 transistors: the sweep places at most 22
+0x0199,fail,4,20,,,126,"a network of 4 stages, and none of the 400 orders tried can be drawn in one row: B | B B_b A_b A | A | s6666 D C A: cannot route s6666 between the rows on li; A C D s6666 | A | A A_b B_b B | B: cannot route s6666 between the rows on li"
+0x019A,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x019B,fail,4,22,,,388,"a network of 4 stages, and none of the 400 orders tried can be drawn in one row: B | B B_b s5f5f A | A C | A C D s6464: cannot route s6464 between the rows on li; s6464 D C A | C A | A s5f5f B_b B | B: cannot route s6464 between the rows on li"
+0x019E,not tried,9,42,,,0,network of 42 transistors: the sweep places at most 22
+0x019F,not tried,4,24,,,0,network of 24 transistors: the sweep places at most 22
+0x01A8,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x01A9,placed,5,20,14,True,445,
+0x01AA,placed,4,18,13,True,597,
+0x01AB,placed,3,14,10,True,286,
+0x01AC,not tried,6,28,,,0,network of 28 transistors: the sweep places at most 22
+0x01AD,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x01AE,not tried,6,24,,,0,network of 24 transistors: the sweep places at most 22
+0x01AF,placed,3,14,10,True,246,
+0x01BC,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x01BD,not tried,6,28,,,0,network of 28 transistors: the sweep places at most 22
+0x01BE,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x01BF,fail,3,18,,,1800,no layout within 1800 s
+0x01E8,not tried,5,28,,,0,network of 28 transistors: the sweep places at most 22
+0x01E9,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x01EA,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x01EB,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x01EE,placed,5,22,18,True,1272,
+0x01EF,placed,3,14,10,True,611,
+0x01FE,placed,4,18,13,True,280,
+0x033D,not tried,8,32,,,0,network of 32 transistors: the sweep places at most 22
+0x0356,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x0357,placed,1,8,6,False,10,
+0x0358,not tried,7,30,,,0,network of 30 transistors: the sweep places at most 22
+0x0359,not tried,9,34,,,0,network of 34 transistors: the sweep places at most 22
+0x035A,placed,5,22,16,True,875,
+0x035B,placed,4,20,16,True,108,
+0x035E,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x035F,placed,1,10,7,False,26,
+0x0368,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x0369,not tried,10,40,,,0,network of 40 transistors: the sweep places at most 22
+0x036A,not tried,8,32,,,0,network of 32 transistors: the sweep places at most 22
+0x036B,not tried,7,34,,,0,network of 34 transistors: the sweep places at most 22
+0x036C,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x036D,not tried,9,36,,,0,network of 36 transistors: the sweep places at most 22
+0x036E,not tried,6,28,,,0,network of 28 transistors: the sweep places at most 22
+0x036F,placed,4,22,20,True,133,
+0x037C,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x037D,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x037E,not tried,7,30,,,0,network of 30 transistors: the sweep places at most 22
+0x03C1,not tried,6,24,,,0,network of 24 transistors: the sweep places at most 22
+0x03C5,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x03C6,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x03C7,fail,4,20,,,168,"a network of 4 stages, and none of the 400 orders tried can be drawn in one row: C | C C_b s7777 B | A B | s3838 B D: cannot route s3838 between the rows on li; D B s3838 | B A | B s7777 C_b C | C: cannot route s3838 between the rows on li"
+0x03D4,not tried,6,28,,,0,network of 28 transistors: the sweep places at most 22
+0x03D5,not tried,6,24,,,0,network of 24 transistors: the sweep places at most 22
+0x03D6,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x03D7,fail,4,22,,,6,"a network of 4 stages, and none of the 400 orders tried can be drawn in one row: C | C C_b B_b B | B B s3c3c A s3c3c D: cannot route s3c3c between the rows on li; D s3c3c A s3c3c B B | B B_b C_b C | C: cannot route s3c3c between the rows on li"
+0x03D8,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x03D9,not tried,6,28,,,0,network of 28 transistors: the sweep places at most 22
+0x03DB,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x03DC,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x03DD,fail,4,20,,,5,"a network of 4 stages, and none of the 400 orders tried can be drawn in one row: C B | s0303 B D_b D | D | sfc33 A D: cannot route sfc33 between the rows on li; C B | s0303 B D_b D | D | D A sfc33: cannot route sfc33 between the rows on li"
+0x03DE,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x0660,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x0661,not tried,11,50,,,0,network of 50 transistors: the sweep places at most 22
+0x0662,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x0663,not tried,8,38,,,0,network of 38 transistors: the sweep places at most 22
+0x0666,placed,4,18,15,True,46,
+0x0667,not tried,4,24,,,0,network of 24 transistors: the sweep places at most 22
+0x0669,not tried,9,44,,,0,network of 44 transistors: the sweep places at most 22
+0x066B,not tried,9,46,,,0,network of 46 transistors: the sweep places at most 22
+0x066F,placed,4,22,18,True,67,
+0x0672,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x0673,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x0676,placed,5,22,17,True,495,
+0x0678,not tried,10,44,,,0,network of 44 transistors: the sweep places at most 22
+0x0679,not tried,10,42,,,0,network of 42 transistors: the sweep places at most 22
+0x067A,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x067B,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x067E,not tried,6,32,,,0,network of 32 transistors: the sweep places at most 22
+0x0690,not tried,8,32,,,0,network of 32 transistors: the sweep places at most 22
+0x0691,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x0693,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x0696,not tried,7,28,,,0,network of 28 transistors: the sweep places at most 22
+0x0697,not tried,8,36,,,0,network of 36 transistors: the sweep places at most 22
+0x069F,fail,5,22,,,72,"a network of 5 stages, and none of the 400 orders tried can be drawn in one row: A | A A_b B_b B | B s6666 | C s6666 s6666_b D: cannot route s6666 between the rows on li; A | A A_b B_b B | B s6666 | D s6666_b s6666 C: cannot route s6666 between the rows on li"
+0x06B0,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x06B1,not tried,8,38,,,0,network of 38 transistors: the sweep places at most 22
+0x06B2,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x06B3,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x06B4,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x06B5,not tried,8,36,,,0,network of 36 transistors: the sweep places at most 22
+0x06B6,not tried,7,30,,,0,network of 30 transistors: the sweep places at most 22
+0x06B7,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x06B9,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x06BD,not tried,9,38,,,0,network of 38 transistors: the sweep places at most 22
+0x06F0,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x06F1,not tried,8,36,,,0,network of 36 transistors: the sweep places at most 22
+0x06F2,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x06F6,placed,5,22,19,True,67,
+0x06F9,not tried,7,28,,,0,network of 28 transistors: the sweep places at most 22
+0x0776,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x0778,not tried,8,34,,,0,network of 34 transistors: the sweep places at most 22
+0x0779,not tried,10,44,,,0,network of 44 transistors: the sweep places at most 22
+0x077A,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x077E,not tried,7,36,,,0,network of 36 transistors: the sweep places at most 22
+0x07B0,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x07B1,not tried,6,28,,,0,network of 28 transistors: the sweep places at most 22
+0x07B4,not tried,7,30,,,0,network of 30 transistors: the sweep places at most 22
+0x07B5,not tried,7,28,,,0,network of 28 transistors: the sweep places at most 22
+0x07B6,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x07BC,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x07E0,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x07E1,not tried,6,30,,,0,network of 30 transistors: the sweep places at most 22
+0x07E2,not tried,6,28,,,0,network of 28 transistors: the sweep places at most 22
+0x07E3,not tried,6,26,,,0,network of 26 transistors: the sweep places at most 22
+0x07E6,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x07E9,not tried,9,42,,,0,network of 42 transistors: the sweep places at most 22
+0x07F0,placed,4,18,13,True,777,
+0x07F1,not tried,5,24,,,0,network of 24 transistors: the sweep places at most 22
+0x07F2,fail,5,22,,,1800,no layout within 1800 s
+0x07F8,placed,4,18,13,True,610,
+0x1668,not tried,12,58,,,0,network of 58 transistors: the sweep places at most 22
+0x1669,not tried,10,46,,,0,network of 46 transistors: the sweep places at most 22
+0x166A,not tried,10,48,,,0,network of 48 transistors: the sweep places at most 22
+0x166B,not tried,10,46,,,0,network of 46 transistors: the sweep places at most 22
+0x166E,not tried,8,38,,,0,network of 38 transistors: the sweep places at most 22
+0x167E,not tried,7,36,,,0,network of 36 transistors: the sweep places at most 22
+0x1681,not tried,11,50,,,0,network of 50 transistors: the sweep places at most 22
+0x1683,not tried,11,46,,,0,network of 46 transistors: the sweep places at most 22
+0x1686,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x1687,not tried,10,42,,,0,network of 42 transistors: the sweep places at most 22
+0x1689,not tried,9,44,,,0,network of 44 transistors: the sweep places at most 22
+0x168B,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x168E,not tried,7,34,,,0,network of 34 transistors: the sweep places at most 22
+0x1696,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x1697,not tried,8,38,,,0,network of 38 transistors: the sweep places at most 22
+0x1698,not tried,8,38,,,0,network of 38 transistors: the sweep places at most 22
+0x1699,not tried,9,38,,,0,network of 38 transistors: the sweep places at most 22
+0x169A,not tried,8,36,,,0,network of 36 transistors: the sweep places at most 22
+0x169B,not tried,8,36,,,0,network of 36 transistors: the sweep places at most 22
+0x169E,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x16A9,not tried,10,46,,,0,network of 46 transistors: the sweep places at most 22
+0x16AC,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x16AD,not tried,10,42,,,0,network of 42 transistors: the sweep places at most 22
+0x16BC,not tried,9,38,,,0,network of 38 transistors: the sweep places at most 22
+0x16E9,not tried,9,38,,,0,network of 38 transistors: the sweep places at most 22
+0x177E,not tried,9,42,,,0,network of 42 transistors: the sweep places at most 22
+0x178E,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x1796,not tried,9,40,,,0,network of 40 transistors: the sweep places at most 22
+0x1798,not tried,8,36,,,0,network of 36 transistors: the sweep places at most 22
+0x179A,not tried,7,32,,,0,network of 32 transistors: the sweep places at most 22
+0x17AC,not tried,6,32,,,0,network of 32 transistors: the sweep places at most 22
+0x17E8,placed,4,22,16,True,716,
+0x18E7,not tried,8,32,,,0,network of 32 transistors: the sweep places at most 22
+0x19E1,not tried,10,42,,,0,network of 42 transistors: the sweep places at most 22
+0x19E3,not tried,8,38,,,0,network of 38 transistors: the sweep places at most 22
+0x19E6,not tried,7,28,,,0,network of 28 transistors: the sweep places at most 22
+0x1BD8,not tried,6,30,,,0,network of 30 transistors: the sweep places at most 22
+0x1BE4,placed,5,22,16,True,372,
+0x1EE1,not tried,7,28,,,0,network of 28 transistors: the sweep places at most 22
+0x6996,not tried,9,36,,,0,network of 36 transistors: the sweep places at most 22

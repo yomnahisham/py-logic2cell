@@ -1,0 +1,23 @@
+{
+  "request_id": "ANY-nand4_1",
+  "status": "pass",
+  "reason": null,
+  "cell": "dd2_gc1__nand4_1",
+  "stages": 3,
+  "transistors": 12,
+  "width_sites": 8,
+  "area_um2": 10.0096,
+  "files": {
+    "gds": "cells_any/dd2_gc1__nand4_1/cell.gds",
+    "report": "cells_any/dd2_gc1__nand4_1/report.json"
+  },
+  "checks": {
+    "drc": 0,
+    "lvs": "match",
+    "rc_lvs": "match",
+    "truth_table": "pass",
+    "abutment": 0,
+    "layers": "pass"
+  },
+  "tool_version": "git:0694ca8-dirty"
+}

@@ -1,0 +1,7 @@
+ABC command line: "cec build/equiv/risc8_reduced_B_gold.comb.blif build/equiv/risc8_reduced_B_gate.comb.blif".
+
+Warning: Constant-0 drivers added to 16 non-driven nets in network "cpu":
+idec.aluasel[0], idec.aluasel[1], idec.alubsel[0], idec.alubsel[1] ...
+Networks are equivalent.  Time =     2.06 sec
+
+PASS: 696 registers cut, equivalent
