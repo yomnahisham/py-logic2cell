@@ -50,9 +50,16 @@ LI_RETRY, LI_TRIES = 5, 60      # orders drawn again for li alone when all need 
 
 
 def tool_version() -> str:
-    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True,
-                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.strip()
-    return f"git:{sha}" if sha else "unknown"
+    """The commit the code is at, with "-dirty" when the code differs from that commit.
+
+    A cell built from uncommitted code used to carry the stamp of the last commit, which is not the code
+    that built it. Only the code counts: cells/, results/ and build/ change on every run."""
+    git = lambda *args: subprocess.run(["git", *args], cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                                       stderr=subprocess.DEVNULL).stdout.strip()
+    sha = git("rev-parse", "--short", "HEAD")
+    if not sha:
+        return "unknown"
+    return f"git:{sha}" + ("-dirty" if git("status", "--porcelain", "--", "src", "Makefile", "requirements.txt") else "")
 
 
 class Trace:

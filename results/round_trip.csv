@@ -1,0 +1,32 @@
+cell,model,round_trip,used_by_script_A,used_by_script_B,cec_free,forced,our_area_um2,abc_uses_instead,instead_area_um2
+dd2_gc1__a21o_1,pass,pass,no,yes,pass,pass,7.5072,,
+dd2_gc1__a21o_1_hd,pass,pass,no,yes,pass,pass,7.5072,,
+dd2_gc1__a21oi_1,pass,pass,no,yes,pass,pass,5.0048,,
+dd2_gc1__a22oi_1,pass,pass,no,yes,pass,pass,7.5072,,
+dd2_gc1__a31oi_1,pass,forced only,no,no,pass,pass,7.5072,1 a31oi_1,6.256
+dd2_gc1__and2_1,pass,pass,no,yes,pass,pass,6.256,,
+dd2_gc1__and_a_or_b_cd,pass,pass,yes,yes,pass,pass,7.5072,,
+dd2_gc1__f0017_1,pass,pass,no,yes,pass,pass,10.0096,,
+dd2_gc1__f001f_1,pass,pass,yes,yes,pass,pass,7.5072,,
+dd2_gc1__f011f_1,pass,pass,no,yes,pass,pass,10.0096,,
+dd2_gc1__f077f_1,pass,pass,no,yes,pass,pass,10.0096,,
+dd2_gc1__f07ff_1,pass,pass,yes,yes,pass,pass,7.5072,,
+dd2_gc1__f0eef_1,pass,forced only,no,no,pass,pass,18.768,1 nand2_1 + 2 o21ai_1,13.7632
+dd2_gc1__f17_1,pass,pass,no,yes,pass,pass,7.5072,,
+dd2_gc1__f17ff_1,pass,pass,no,yes,pass,pass,10.0096,,
+dd2_gc1__f2b_1,pass,pass,no,yes,pass,pass,10.0096,,
+dd2_gc1__inv_1,pass,pass,no,yes,pass,pass,3.7536,,
+dd2_gc1__maj3_1,pass,forced only,no,no,pass,pass,11.2608,1 maj3_1,10.0096
+dd2_gc1__mux2_1,pass,pass,no,yes,pass,pass,11.2608,,
+dd2_gc1__mux2_1_hd,pass,pass,no,yes,pass,pass,11.2608,,
+dd2_gc1__nand2_1,pass,pass,no,yes,pass,pass,3.7536,,
+dd2_gc1__nand3_1,pass,pass,no,yes,pass,pass,5.0048,,
+dd2_gc1__nor2_1,pass,pass,no,yes,pass,pass,3.7536,,
+dd2_gc1__nor3_1,pass,pass,no,yes,pass,pass,5.0048,,
+dd2_gc1__o21ai_1,pass,forced only,no,no,pass,pass,6.256,1 o21ai_1,5.0048
+dd2_gc1__o22ai_1,pass,forced only,no,no,pass,pass,7.5072,1 o22ai_1,6.256
+dd2_gc1__o31ai_1,pass,pass,no,yes,pass,pass,7.5072,,
+dd2_gc1__or_a_and_b_cd,pass,pass,yes,yes,pass,pass,7.5072,,
+dd2_gc1__or_and_maj,pass,forced only,no,no,pass,pass,16.2656,1 a22oi_1 + 2 nor2_1,15.0144
+dd2_gc1__or_and_maj_n,pass,pass,no,yes,pass,pass,10.0096,,
+dd2_gc1__xor2_1,pass,forced only,no,no,pass,pass,11.2608,1 xor2_1,8.7584
