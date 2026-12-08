@@ -1,0 +1,4 @@
+how,functions,transistors_min,transistors_median,transistors_max,stages_max
+one stage,158,2,8,12,1
+inverters around one stage,1990,4,12,16,3
+Shannon split,63386,10,30,58,12

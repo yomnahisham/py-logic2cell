@@ -1,0 +1,8 @@
+cell,expression,truth_table,status,stages,transistors,width_sites,area_um2,drc,lvs,rc_lvs,abutment,layers,truth_table_check,hazards,hd_cell,hd_width_sites,reason
+dd2_gc1__and4_1,A & B & C & D,0x8000,pass,3,12,8,10.0096,0,match,match,0,pass,pass,0,sky130_fd_sc_hd__and4_1,7,
+dd2_gc1__and_xor_1,(A ^ B) & C,0x60,pass,5,18,18,22.5216,0,match,match,0,pass,pass,0,,,
+dd2_gc1__nand4_1,!(A & B & C & D),0x7FFF,pass,3,12,8,10.0096,0,match,match,0,pass,pass,1,sky130_fd_sc_hd__nand4_1,5,
+dd2_gc1__or4_1,A | B | C | D,0xFFFE,pass,3,12,8,10.0096,0,match,match,0,pass,pass,0,sky130_fd_sc_hd__or4_1,6,
+dd2_gc1__or_xor_and_1,(A ^ B) | (C & D),0xF666,fail,,,,,,,,,,,,,,"a network of 5 stages, and none of the 400 orders tried can be drawn in one row: A | A A_b B_b B | B Y_b | s6666 C D: cannot route s6666 between the rows on li; B | B B_b A_b A | A Y_b | s6666 C D: cannot route s6666 between the rows on li"
+dd2_gc1__xor3_1,A ^ B ^ C,0x96,fail,,,,,,,,,,,,sky130_fd_sc_hd__xor3_1,19,"a network of 6 stages, and none of the 400 orders tried can be drawn in one row: A | A A_b s3c3c_b s3c3c | s3c3c B | B B_b C_b C | C: cannot route Y between the rows on li; A | A A_b s3c3c_b s3c3c | s3c3c C | C C_b B_b B | B: cannot route Y between the rows on li"
+dd2_gc1__xor4_1,A ^ B ^ C ^ D,0x6996,fail,,,,,,,,,,,,,,"a network of 9 stages, and none of the 400 orders tried can be drawn in one row: A | A A_b sc33c_b sc33c | sc33c B | B B_b s0ff0_b s0ff0 | s0ff0 C | C C_b D_b D | D: cannot route Y between the rows on li; A | A A_b sc33c_b sc33c | sc33c B | B B_b s0ff0_b s0ff0 | s0ff0 D | D D_b C_b C | C: cannot route Y between the rows on li"

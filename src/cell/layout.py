@@ -412,9 +412,12 @@ class NoRoom(ValueError):
 
 
 def band_clear(a: midband.Item, b: midband.Item) -> float:
-    """Least distance between the centres of two band objects of different nets: li spacing
-    between their li, as place_pads and place keep it."""
+    """Least distance between the centres of two band objects: li spacing between the li of two
+    nets, as place_pads and place keep it. Two contacts of one net (it has two runs of gates) keep
+    the contact pitch, licon.2, as place_pads keeps it; a net's contact and its own crossing may touch."""
     half = {"pad": PAD_HALF, "crossing": STRIP_HALF}
+    if a.net == b.net:
+        return CUT_PITCH if a.kind == b.kind == "pad" else 0
     if a.kind == b.kind == "pad":   # and poly spacing between their contacts' poly
         return max(2 * PAD_HALF + LI_SPACE, CUT + 2 * POLY_CUT + POLY_SPACE)
     return half[a.kind] + LI_SPACE + half[b.kind]

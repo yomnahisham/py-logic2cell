@@ -1,0 +1,5 @@
+ABC command line: "cec build/equiv/cpu8_real_A_gold.comb.blif build/equiv/cpu8_real_A_gate.comb.blif".
+
+Networks are equivalent.  Time =     0.14 sec
+
+PASS: 82 registers cut, equivalent

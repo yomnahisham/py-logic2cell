@@ -29,7 +29,7 @@ from src.cell.characterize import CAP_POINT
 from src.cell.layout import GRID, N_DIFF, P_DIFF, SITE, draw, gate_runs, min_width, place, uses_met1
 from src.cell.network import (MAX_BREAKS, Cell, NetworkError, Stage, cell_check, cell_variants, euler_orders,
                                schematic, stack_depths, stage_variants, cells_of,
-                               operand_splits, split, build_stage)
+                               operand_splits, split, staged_orders, stages_for, build_stage, decompose)
 from src.common.request import RequestError, read_request, write_response
 from src.common.stage import expression, single_stage
 from src.layer_check import check as layer_check
@@ -44,15 +44,28 @@ MAX_TOTAL_ORDERS = 420  # orders per cell over all its variants, narrowest bound
 CELLS = {"handout": "cells", "tuned": "cells_tuned"}     # where each style writes its cells (and build/<it>/)
 JOBS = int(os.getenv("CELL_JOBS", os.cpu_count() or 1))    # orders placed at once, one process each
 MAX_SPLITS = 3      # levels of the decomposition fallback (network.operand_splits)
+STAGED_VARIANTS = 4     # series orders tried for a Shannon-split network ordered stage by stage
+STAGED_ORDERS = 100     # orders tried for each of them (network.staged_orders), fewest wires along the row first:
+                        # of the 400 orders of (A ^ B) & C, 48 can be drawn, and judging them all takes about
+                        # 850 CPU-seconds (94 s on 14 processors)
+FLAT_STAGES = 3         # a Shannon-split network of up to this many stages is ordered as one row (euler_orders):
+                        # above it that search does not end, and the stages are ordered one by one (staged_orders)
 SPLITS_KEPT = 2     # networks carried to the next level: the cost of a level grows with every network kept
 MORE_ORDERS = 200   # how far down the list the build goes when none of the first can be drawn
 LI_RETRY, LI_TRIES = 5, 60      # orders drawn again for li alone when all need met1, and widenings each
 
 
 def tool_version() -> str:
-    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True,
-                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.strip()
-    return f"git:{sha}" if sha else "unknown"
+    """The commit the code is at, with "-dirty" when the code differs from that commit.
+
+    A cell built from uncommitted code used to carry the stamp of the last commit, which is not the code
+    that built it. Only the code counts: cells/, results/ and build/ change on every run."""
+    git = lambda *args: subprocess.run(["git", *args], cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                                       stderr=subprocess.DEVNULL).stdout.strip()
+    sha = git("rev-parse", "--short", "HEAD")
+    if not sha:
+        return "unknown"
+    return f"git:{sha}" + ("-dirty" if git("status", "--porcelain", "--", "src", "Makefile", "requirements.txt") else "")
 
 
 class Trace:
@@ -232,16 +245,25 @@ def build(request_path: Path, hd: str | None = None, style: str = "handout", pla
         return refuse(f"sizing {request.sizing} not built yet")
     log.step("2. network")
     try:
-        # one stage when the truth table allows it, otherwise a split into stages;
+        # one stage when the truth table allows it, otherwise a split into stages: inverters around one
+        # stage where that is enough, a Shannon split for any other function (network.stages_for);
         form = single_stage(request.truth_table, len(request.inputs))
+        staged = False
         if form:
             stages = stage_variants(request.inputs, request.output, expression(form, list(request.inputs)))
             variants = [Cell((s,), s) for s in stages]
         else:
-            variants = cell_variants(request.inputs, request.output, request.truth_table)
+            try:
+                variants = cells_of(request.inputs, request.output, split(request.inputs, request.output, request.truth_table))
+            except NetworkError:
+                # not inverters around one stage: a Shannon split (network.decompose). With more than
+                # FLAT_STAGES stages it is ordered stage by stage, and a few series orders are enough
+                stages = decompose(request.inputs, request.output, request.truth_table)
+                staged = len(stages) > FLAT_STAGES
+                variants = cells_of(request.inputs, request.output, stages, limit=STAGED_VARIANTS if staged else 64)
     except NetworkError as error:
         return refuse(str(error))
-    log("one stage" if form else "split into stages", f"({len(variants)} series orders)")
+    log("one stage" if form else "split into stages", f"({len(variants)} series orders{', ordered stage by stage' if staged else ''})")
     for i, variant in enumerate(variants):
         log(f"variant {i}:", " | ".join(f"{s.output} = f({', '.join(s.inputs)}), {len(s.fets)} fets" for s in variant.stages))
         for fet in variant.flat.fets:
@@ -284,12 +306,15 @@ def build(request_path: Path, hd: str | None = None, style: str = "handout", pla
         cannot win; against one that needs met1 it could only win with a wider plan on li alone, and a
         site of area is not spent to save a met1 bridge inside the cell (li still wins at equal width)."""
         best, tried, unrouted, met1_plans, found = None, 0, [], [], []
-        orders = [euler_orders(variant.flat) for variant in variants]
+        orders = [staged_orders(variant, max_breaks=len(variant.stages), keep=STAGED_ORDERS) if staged
+                  else euler_orders(variant.flat) for variant in variants]
         if request.sizing == "stack":
             # folded fingers: an order that keeps each input's fingers together needs the fewest poly
             # contacts, which decide whether it can be drawn at all (gate_runs)
             orders = [sorted(o, key=lambda order: sum(len(r) for r in gate_runs(order).values())) for o in orders]
-        for start, stop in ((0, MAX_ORDERS), (MAX_ORDERS, MORE_ORDERS)):
+        # an order put together stage by stage is drawn only by the targeted widening (place's grow), which
+        # says at once when an order cannot be drawn on li; so all of them are tried, and with it
+        for start, stop in ((0, STAGED_ORDERS),) if staged else ((0, MAX_ORDERS), (MAX_ORDERS, MORE_ORDERS)):
             if best is not None:
                 break
             if start:
@@ -313,7 +338,7 @@ def build(request_path: Path, hd: str | None = None, style: str = "handout", pla
                 for t in tasks[at:at + 2 * JOBS]:
                     if t not in batch:
                         results[t[1:3]] = (t, None, f"skipped: at least {t[0]} um, wider than the {best[0][1]} um found")
-                for t, (plan, error) in zip(batch, run_all(place_one, [(t[3].flat, t[4], wn, wp, widths, False, bridges) for t in batch])):
+                for t, (plan, error) in zip(batch, run_all(place_one, [(t[3].flat, t[4], wn, wp, widths, staged, bridges) for t in batch])):
                     results[t[1:3]] = (t, plan, error)
                     if plan is not None:
                         out_cont, all_cont = output_contacts(plan, t[4], t[3]), sum(map(len, plan.ys.values()))
@@ -369,7 +394,8 @@ def build(request_path: Path, hd: str | None = None, style: str = "handout", pla
 
     # every series order and Euler path, the first MAX_ORDERS of each by contacts; a cell wired on
     # li alone wins over one that needs met1, then the narrowest, the first found on a tie
-    log.step(f"4. Euler orders and placement (first {MAX_ORDERS} per variant, fewest contacts first)")
+    log.step(f"4. orders and placement (the {STAGED_ORDERS} with the fewest wires along the row per variant, stage by stage)"
+             if staged else f"4. Euler orders and placement (first {MAX_ORDERS} per variant, fewest contacts first)")
     if style == "tuned":
         labels = {}
         expanded = []
@@ -381,18 +407,22 @@ def build(request_path: Path, hd: str | None = None, style: str = "handout", pla
             f"keeps {wn}/{wp} um; widths from the model bins, none under the DRC's {tuned.drc_min_width()} um")
         variants = expanded
     best, tried, unrouted, found = search(variants)
-    if best is None and style == "handout" and not bridges:
+    if best is None and style == "handout" and not bridges and not staged:
         # handout step 5, met1 only where li1 cannot: the same network, with a net's contacts joined on met1
-        # along a row and across the band where li cannot reach them (layout.finish), before any split
+        # along a row and across the band where li cannot reach them (layout.finish), before any split.
+        # Not for a network ordered stage by stage: on (A ^ B) | (C & D) this pass took 12,900 CPU-seconds
+        # over its 400 orders and drew none, where the pass above refuses all 400 in about 40
         log(f"no order can be drawn on li ({'; '.join(unrouted[:2])}); the same orders with met1 where li cannot")
         bridges = True
         best, tried, unrouted, found = search(variants)
-    if best is None and style == "handout":
+    if best is None and style == "handout" and not staged:
         # handout step 2, "otherwise decompose the function": no order of the network can be drawn, so one
         # operand of its largest stage becomes a stage of its own (network.operand_splits); while nothing can
-        # be drawn, the largest stage of each split is split again, up to MAX_SPLITS levels
+        # be drawn, the largest stage of each split is split again, up to MAX_SPLITS levels. Not for a
+        # network that is ordered stage by stage: it has more than FLAT_STAGES stages already, and what
+        # stops it is the room for its nets between the rows, which more stages only take more of
         networks = [[(tuple(request.inputs), request.output, expression(form, list(request.inputs)))] if form
-                    else split(request.inputs, request.output, request.truth_table)]
+                    else stages_for(request.inputs, request.output, request.truth_table)]
         for level in range(1, MAX_SPLITS + 1):
             options = []
             for stages in networks:
@@ -421,6 +451,9 @@ def build(request_path: Path, hd: str | None = None, style: str = "handout", pla
     if best is None:
         if not tried:
             return refuse(f"no common Euler path with at most {MAX_BREAKS} diffusion breaks")
+        if staged:
+            return refuse(f"a network of {len(variants[0].stages)} stages, and none of the {tried} orders tried can be "
+                          f"drawn in one row: {'; '.join(unrouted[:2])}")
         return refuse(f"no Euler order can be drawn: {'; '.join(unrouted[:3])}")
     _, cell, order, plan = best
     if place_only:      # a coverage run (src/cell/coverage.py): whether and how wide it can be drawn, no views
@@ -491,6 +524,9 @@ def build(request_path: Path, hd: str | None = None, style: str = "handout", pla
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy(work / f"{name}.gds", out / "cell.gds")
     shutil.copy(work / f"{name}.spice", out / "cell.spice")
+    for suffix, target in (("_lvs.spice", "cell_extracted.spice"), ("_pex.spice", "cell_extracted_rc.spice")):
+        if (work / f"{name}{suffix}").exists():     # the netlists LVS, RC-LVS and the simulations read
+            shutil.copy(work / f"{name}{suffix}", out / target)
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     if hd:
         shutil.copy(work / f"{name}_vs_hd.png", out / "vs_hd.png")

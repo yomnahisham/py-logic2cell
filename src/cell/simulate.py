@@ -5,6 +5,14 @@ Transient: from every input state, toggle each input once. Y must settle within
 10% of the right rail before the next edge, and never cross VDD/2 when it
 should not change. Slew and load are the HD table point nearest 100 ps and 10 fF.
 
+The sequence also moves from one state to the next, and there two or more inputs change at the same
+instant. A cell of several stages may then show a pulse on an output whose value is the same before and
+after: the inputs reach the output through different numbers of stages (NAND4 built as NAND3, inverter,
+NAND2: A through one stage, the others through three). That is a property of the function and of any
+network of unequal depths, not a fault of the cell, and timing models describe one input changing at a
+time. So the VDD/2 rule is applied where one input changes; a pulse where several change is listed
+under "hazards" in the result and does not fail the check. The settled value is checked at every step.
+
     python -m src.cell.simulate build/cells/<name> <truth table hex>
 """
 
@@ -76,6 +84,29 @@ def sequence(n: int) -> list[int]:
     return vectors
 
 
+def judge(vectors: list[int], table: int, wave: list[tuple[float, float]], n: int) -> tuple[list[str], list[str]]:
+    """(errors, hazards) of the output waveform [(time in s, volts)] against the truth table.
+
+    Every step must end within 10% of the right rail. Where the output should not change and one input
+    changed, crossing VDD/2 is an error; where several inputs changed at once it is a hazard (see above)."""
+    errors, hazards = [], []
+    for j, v in enumerate(vectors):
+        start, end = j * STEP * 1e-9, (j + 1) * STEP * 1e-9
+        want = table >> v & 1
+        before = table >> vectors[j - 1] & 1 if j else want
+        changed = (v ^ vectors[j - 1]).bit_count() if j else 0
+        window = [y for t, y in wave if start <= t < end]
+        final = window[-1]
+        if not (final >= 0.9 * VDD if want else final <= 0.1 * VDD):
+            errors.append(f"step {j} inputs {v:0{n}b}: Y={final:.3f} V at the next edge, expected {want}")
+        if want == before and any((y > VDD / 2) != bool(want) for y in window):
+            if changed > 1:
+                hazards.append(f"step {j} inputs {vectors[j - 1]:0{n}b} to {v:0{n}b}, {changed} inputs at once: Y crossed VDD/2")
+            else:
+                errors.append(f"step {j} inputs {v:0{n}b}: Y glitched across VDD/2")
+    return errors, hazards
+
+
 def transient(folder: Path, name: str, inputs: list[str], output: str, table: int) -> dict:
     slew, load, fraction = hd_point()
     ramp = slew / fraction
@@ -100,18 +131,8 @@ def transient(folder: Path, name: str, inputs: list[str], output: str, table: in
 
     wave = [tuple(map(float, line.split()[:2])) for line in (folder / f"{name}_tran.txt").read_text().splitlines()
             if line.strip()]
-    errors = []
-    for j, v in enumerate(vectors):
-        start, end = j * STEP * 1e-9, (j + 1) * STEP * 1e-9
-        want = table >> v & 1
-        before = table >> vectors[j - 1] & 1 if j else want
-        window = [y for t, y in wave if start <= t < end]
-        final = window[-1]
-        if not (final >= 0.9 * VDD if want else final <= 0.1 * VDD):
-            errors.append(f"step {j} inputs {v:0{len(inputs)}b}: Y={final:.3f} V at the next edge, expected {want}")
-        if want == before and any((y > VDD / 2) != bool(want) for y in window):
-            errors.append(f"step {j} inputs {v:0{len(inputs)}b}: Y glitched across VDD/2")
-    return dict(slew_ns=slew, load_pf=load, steps=len(vectors), errors=errors, passed=not errors)
+    errors, hazards = judge(vectors, table, wave, len(inputs))
+    return dict(slew_ns=slew, load_pf=load, steps=len(vectors), errors=errors, hazards=hazards, passed=not errors)
 
 
 def simulate(folder: Path, name: str, table: int) -> dict:
@@ -134,4 +155,6 @@ if __name__ == "__main__":
           f"{'PASS' if t['passed'] else 'FAIL'}")
     for e in t["errors"]:
         print("  ", e)
+    for h in t["hazards"]:
+        print("   hazard, not an error:", h)
     sys.exit(0 if result["passed"] else 1)

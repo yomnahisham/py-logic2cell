@@ -1,0 +1,20 @@
+.subckt dd2_gc1__and_xor_1 A B C VGND VNB VPB VPWR Y
+X0 A_b A VGND VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X1 A_b A VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X2 B_b B VGND VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X3 B_b B VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X4 s6666 A n1 VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X5 n1 B VGND VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X6 s6666 A_b n2 VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X7 n2 B_b VGND VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X8 s6666 A_b p1 VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X9 s6666 B_b p1 VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X10 p1 A VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X11 p1 B VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X12 Y_b C n3 VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X13 n3 s6666 VGND VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X14 Y_b C VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X15 Y_b s6666 VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X16 Y Y_b VGND VNB sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X17 Y Y_b VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+.ends

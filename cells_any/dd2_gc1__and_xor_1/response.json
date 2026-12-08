@@ -1,0 +1,23 @@
+{
+  "request_id": "ANY-and_xor_1",
+  "status": "pass",
+  "reason": null,
+  "cell": "dd2_gc1__and_xor_1",
+  "stages": 5,
+  "transistors": 18,
+  "width_sites": 18,
+  "area_um2": 22.5216,
+  "files": {
+    "gds": "cells_any/dd2_gc1__and_xor_1/cell.gds",
+    "report": "cells_any/dd2_gc1__and_xor_1/report.json"
+  },
+  "checks": {
+    "drc": 0,
+    "lvs": "match",
+    "rc_lvs": "match",
+    "truth_table": "pass",
+    "abutment": 0,
+    "layers": "pass"
+  },
+  "tool_version": "git:0694ca8-dirty"
+}
